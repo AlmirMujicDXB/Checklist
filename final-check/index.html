@@ -309,9 +309,28 @@ function withIds(d){
   d.sections.forEach(function(s){ s.id = s.id || uid(); s.items.forEach(function(it){ it.id = it.id || uid(); }); });
   d.answers = d.answers || {}; return d;
 }
+/* Always use the official checklist wording below (old edited copies saved on a phone are ignored).
+   Ticks and answers already filled in are kept. */
+function official(){
+  var d = clone(DEFAULT);
+  d.sections.forEach(function(sec, si){ sec.id = sec.id || ("s" + si); sec.items.forEach(function(it, ii){ it.id = it.id || ("s" + si + "i" + ii); }); });
+  d.answers = {}; d.result = ""; return d;
+}
 function load(){
-  try{ var raw = localStorage.getItem(KEY); if(raw){ return withIds(JSON.parse(raw)); } }catch(e){}
-  return withIds(clone(DEFAULT));
+  var d = official();
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var o = JSON.parse(raw), a = o.answers || {};
+      (o.sections || []).forEach(function(sec, si){ (sec.items || []).forEach(function(it, ii){
+        var t = d.sections[si] && d.sections[si].items[ii];
+        if(t && t.t === it.t && a[it.id] != null) d.answers[t.id] = a[it.id];
+      }); });
+      Object.keys(a).forEach(function(k){ if(/^(info|sig)\d+$/.test(k)) d.answers[k] = a[k]; });
+      d.result = o.result || "";
+    }
+  }catch(e){}
+  return d;
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 S = load();
