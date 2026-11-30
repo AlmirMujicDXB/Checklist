@@ -1,13 +1,20 @@
-# Wolfi's Bike Shop – Final Check
+# Wolfi's Bike Shop – Checklists
 
-Pre-delivery / handover inspection checklist, used before every bike is handed to the customer.
+Live site: https://almirmujicdxb.github.io/Checklist/
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `Wolfis-Final-Check-A4-2-sided.pdf` | Ready-to-print checklist. Print on A4 at 100% / "Actual size", **double-sided, flip on long edge**, then laminate and use with a whiteboard marker. |
-| `index.html` | Editable version. Open it in a browser (or via GitHub Pages). |
+| `index.html` | **Checklists** home page — one card per checklist. |
+| `final-check/` | **Final Check** — pre-delivery / handover inspection. |
+| `final-check/Wolfis-Final-Check-A4-2-sided.pdf` | Print on A4 at 100% / "Actual size", **double-sided, flip on long edge**, then laminate and use with a whiteboard marker. |
 
-## Using the HTML version
+## Adding a new checklist
+
+1. Put it in its own folder, e.g. `pre-service/index.html`.
+2. In the root `index.html`, add an entry to the `CHECKLISTS` list (there's a commented example to copy).
+3. Commit and push — the new card appears on the home page.
+
+## Using the Final Check (HTML)
 
 - **Fill in** – tick OK / FIX / N/A, pick from dropdowns, type notes. Picking an answer in 9.1 fills in the time automatically; the "message sent" line only appears if the call failed.
 - **Edit checklist** – click any text to rename it; add items as a **Tick**, **Dropdown** or **Text** field; move or delete items and sections; set "Show only if" rules.
