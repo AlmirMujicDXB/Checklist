@@ -262,7 +262,7 @@ var DEFAULT = {
   subtitle: "Pre-delivery / handover inspection — complete before every bike is handed to the customer",
   stamp: "QC\nSIGN-OFF",
   logo: null,
-  info: ["Hubtiger job card #", "Date"],
+  info: ["Hubtiger job card #", "Date & time"],
   sections: [
     {title:"Inspection — one tick per part", items:[
       {t:"tick", l:"Bearings & play", h:"Headset, hubs, bottom bracket, pedals & pivots — no play, all spin smoothly"},
@@ -303,12 +303,17 @@ S = load();
 (function migrate(){
   var has = S.sections.some(function(sec){ return sec.id === "secNotify"; });
   if(!has && !S.noNotify){ S.sections.push(NOTIFY_SECTION()); }
-  S.info = S.info.map(function(l){ return l === "Sales order / Job #" ? "Hubtiger job card #" : l; });
+  S.info = S.info.map(function(l){ return l === "Sales order / Job #" ? "Hubtiger job card #" : l === "Date" ? "Date & time" : l; });
   Object.keys(S.answers).forEach(function(k){ if(S.answers[k] === "na") S.answers[k] = ""; });
   save();
 })();
 
 /* 2. Remember names typed in "by" / sign-off boxes and offer them next time */
+function nowStr(withDate, withTime){
+  var d = new Date(), p = function(n){ return ("0"+n).slice(-2); };
+  var a = []; if(withDate) a.push(p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()); if(withTime) a.push(p(d.getHours())+":"+p(d.getMinutes()));
+  return a.join("  ");
+}
 var NAMES_KEY = "wolfis-names";
 function getNames(){ try{ return JSON.parse(localStorage.getItem(NAMES_KEY)) || []; }catch(e){ return []; } }
 function rememberName(v){
@@ -371,7 +376,7 @@ function render(){
     var f = el("div","f");
     var l = el("span","l"); editable(l, function(){return S.info[i];}, function(v){S.info[i]=v;});
     var v = el("span","v"); var inp = el("input");
-    if(/date/i.test(lab) && !S.answers["info"+i] && !BLANK){ var d = new Date(); S.answers["info"+i] = ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear(); save(); }
+    if(/date|time/i.test(lab) && !S.answers["info"+i] && !BLANK){ S.answers["info"+i] = nowStr(/date/i.test(lab), /time/i.test(lab)); save(); }
     inp.value = S.answers["info"+i] || "";
     inp.addEventListener("input", function(){ S.answers["info"+i] = inp.value; save(); });
     v.appendChild(inp); f.appendChild(l); f.appendChild(v);
@@ -424,12 +429,21 @@ function render(){
   });
   ft.appendChild(res);
   var sig = el("div","sig"); sig.style.setProperty("--sigc", Math.max(1,S.sign.length));
+  var sigInputs = [];
   S.sign.forEach(function(lab, i){
     var c = el("div","c");
     var l = el("div","l"); var ls = el("span"); editable(ls, function(){return S.sign[i];}, function(v){S.sign[i]=v;}); l.appendChild(ls);
     if(edit){ var x = mini("×", function(){ S.sign.splice(i,1); commit(); }, "del"); x.style.marginLeft="4px"; l.appendChild(x); }
     var inp = el("input"); inp.value = S.answers["sig"+i] || "";
-    inp.addEventListener("input", function(){ S.answers["sig"+i] = inp.value; save(); });
+    inp.addEventListener("input", function(){
+      S.answers["sig"+i] = inp.value;
+      /* a name was signed: stamp the sign-off time automatically */
+      if(inp.value.trim() && !/time|date/i.test(lab)){
+        S.sign.forEach(function(l2, j){ if(/time|date/i.test(l2) && !S.answers["sig"+j]){ S.answers["sig"+j] = nowStr(/date/i.test(l2), true); if(sigInputs[j]) sigInputs[j].value = S.answers["sig"+j]; } });
+      }
+      save();
+    });
+    sigInputs[i] = inp;
     if(!/time|date/i.test(lab)) nameInput(inp);
     c.appendChild(l); c.appendChild(inp); sig.appendChild(c);
   });

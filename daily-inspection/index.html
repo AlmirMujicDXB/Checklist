@@ -38,7 +38,8 @@
   .dnum span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
   .dtxt{display:flex;flex-direction:column;justify-content:center}
   .dtxt .wd{font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-  .dtxt .full{font-size:13px;opacity:.7;margin-top:2px}
+  .dtxt .full{font-size:13px;opacity:.85;margin-top:2px}
+  .dtxt .clock{color:var(--accent);font-size:14px}
   .inspector{margin-left:auto;align-self:center;text-align:right;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
   .inspector b{display:block;font-size:15px;letter-spacing:.06em;opacity:1;color:var(--accent);margin-top:2px}
 
@@ -131,7 +132,7 @@
     <div class="sub">Workstation · Tools · Personal checklists</div>
     <div class="datebox">
       <div class="dnum"><b id="dDay">--</b><span id="dMon">---</span></div>
-      <div class="dtxt"><div class="wd" id="dWeekday">—</div><div class="full" id="dFull"></div></div>
+      <div class="dtxt"><div class="wd" id="dWeekday">—</div><div class="full"><span id="dFull"></span> · <b id="dTime" class="clock">--:--</b></div></div>
       <div class="inspector">Checked by<b>ROMMEL</b></div>
     </div>
   </div>
@@ -208,6 +209,9 @@
   $("dMon").textContent = now.toLocaleDateString("en-GB",{month:"short"});
   $("dWeekday").textContent = weekday;
   $("dFull").textContent = fullDate;
+  const hhmm = () => { const d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+  const tick = () => { $("dTime").textContent = hhmm(); };
+  tick(); setInterval(tick, 15000);
 
   /* ---------- build cards ---------- */
   const people = $("people");
@@ -300,7 +304,7 @@
     const rec = readForm(), st = status(rec);
     const label = v => { const o = OPTIONS.find(x => x.v === v); return o ? `${o.emoji} ${o.text}` : "⏳ Not checked"; };
     const mark = v => ({ok:"✅", bad:"⚠️", none:"❌"})[v] || "⏳";
-    let t = `*WOLFI'S DXQ WORKSHOP – DAILY INSPECTION*\n📅 ${weekday}, ${fullDate}${rec.shift ? " · " + rec.shift : ""}\n👤 Checked by: *ROMMEL*\n`;
+    let t = `*WOLFI'S DXQ WORKSHOP – DAILY INSPECTION*\n📅 ${weekday}, ${fullDate} · 🕒 ${hhmm()}${rec.shift ? " · " + rec.shift : ""}\n👤 Checked by: *ROMMEL*\n`;
     t += `✅ Satisfactory  ⚠️ Not satisfactory  ❌ Not done  ⏳ Not checked  📷 Photo sent\n\n`;
     STAFF.forEach(n => {
       const s = rec.staff[n];
