@@ -393,6 +393,7 @@ function render(){
     var v = el("span","v"); var inp = el("input");
     if(/date|time/i.test(lab) && !S.answers["info"+i] && !BLANK){ S.answers["info"+i] = nowStr(/date/i.test(lab), /time/i.test(lab)); save(); }
     inp.value = S.answers["info"+i] || "";
+    if(/job|card|#|no\.|number/i.test(lab) && !/date|time/i.test(lab)){ inp.setAttribute("inputmode","numeric"); inp.setAttribute("pattern","[0-9]*"); inp.setAttribute("enterkeyhint","done"); }
     inp.addEventListener("input", function(){ S.answers["info"+i] = inp.value; save(); });
     v.appendChild(inp); f.appendChild(l); f.appendChild(v);
     if(edit){ var x = mini("×", function(){ S.info.splice(i,1); commit(); }, "del"); x.style.marginLeft="4px"; f.appendChild(x); }
@@ -526,6 +527,7 @@ function renderItem(sec, it, si, ii){
       it.f.forEach(function(fl, fi){
         var fd = el("span","fld"); fd.appendChild(document.createTextNode(fl));
         var inp = el("input"); inp.value = ans[fi] || "";
+        if(/pressure|psi|bar/i.test((it.l||"") + " " + (it.h||""))){ inp.setAttribute("inputmode","decimal"); inp.setAttribute("enterkeyhint","next"); }
         inp.addEventListener("input", function(){ var a = (S.answers[it.id] && typeof S.answers[it.id]==="object") ? S.answers[it.id] : {}; a[fi] = inp.value; S.answers[it.id] = a; save(); });
         if(/^by$/i.test(fl)) nameInput(inp);
         fd.appendChild(inp); ctl.appendChild(fd);
