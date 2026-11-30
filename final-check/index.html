@@ -26,14 +26,7 @@ body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--k);backgro
 .toolbar a.home{color:#bbb;text-decoration:none;font-weight:600;font-size:14px}
 .toolbar a.home:hover{color:var(--y)}
 .toolbar .brand{font-weight:900;letter-spacing:.06em;color:var(--y);font-size:16px;text-transform:uppercase;margin-right:auto}
-.tb-btns{display:flex;gap:8px;flex-wrap:wrap}
-.tbtn{font:inherit;font-size:15px;font-weight:800;min-height:46px;padding:0 16px;border-radius:12px;border:2px solid #444;background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.tbtn:hover{border-color:var(--y);color:var(--y)}
-.tbtn.wa{background:#25d366;border-color:#25d366;color:#0b2e17}
-.tbtn.wa:hover{background:#1fbf5b;color:#0b2e17}
-.tbtn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-@media(max-width:620px){.tb-btns{width:100%;display:grid;grid-template-columns:1fr 1.3fr 1.3fr}.tbtn{justify-content:center;padding:0 8px;font-size:14px}}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--k);color:var(--y);font-weight:700;font-size:14px;
+@media(max-width:620px){#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--k);color:var(--y);font-weight:700;font-size:14px;
   padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50;white-space:nowrap;border:1px solid #333}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media print{#toast{display:none}}
@@ -135,7 +128,7 @@ body.edit .it{flex-wrap:wrap}
 
 /* ---------- Screen: simple phone-friendly sheet, tick boxes twice as big ---------- */
 @media screen{
-  body.screen .stage{padding:14px 10px 60px;height:auto!important}
+  body.screen .stage{padding:14px 10px 0;height:auto!important}
   body.screen .zoom{transform:none!important;width:100%;max-width:760px}
   body.screen .sheet{width:100%;min-height:0;padding:16px 14px 18px;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.1)}
   body.screen .content{--bx:3.5em;font-size:15px}
@@ -224,6 +217,24 @@ body.measure #duplexArea{display:block;position:absolute;left:-10000px;top:0}
   body.twoup #printArea .cut{position:absolute;left:148.5mm;top:0;bottom:0;border-left:.3mm dashed #999}
   body.twoup #printArea .cut span{position:absolute;top:2mm;left:-2.2mm;font-size:9pt;color:#999;background:#fff}
 }
+/* reset button in the top bar – same on every checklist */
+.topreset{flex:none;min-height:42px;padding:0 14px;border-radius:10px;border:2px solid #ffd200;background:transparent;color:#ffd200;font:700 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;white-space:nowrap}
+.topreset:hover{background:#ffd200;color:#111}
+.topreset.armed{background:#c62828;border-color:#c62828;color:#fff}
+.topreset:focus-visible{outline:3px solid #ffd200;outline-offset:2px}
+@media print{.topreset{display:none!important}}
+/* shared share buttons – same on every checklist */
+.share{display:grid;gap:10px;max-width:640px;margin:22px auto 10px;padding:0 2px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 14px;border-radius:12px;border:2px solid #111;font:700 16px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sbtn:active{transform:scale(.98)}
+.sbtn.photo{background:#111;color:#fff}
+.sbtn.text{background:#ffd200;border-color:#ffd200;color:#111}
+.sbtn.reset{background:#fff;color:#111;border-color:#dcdcd6}
+.sbtn.reset.armed{background:#c62828;border-color:#c62828;color:#fff}
+.sbtn:focus-visible{outline:3px solid #111;outline-offset:2px}
+.share-hint{margin:2px 0 0;font:400 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#666;text-align:center}
+@media print{.share{display:none!important}}
+.sharewrap{padding:0 10px 40px}
 </style>
 </head>
 <body class="screen">
@@ -231,14 +242,15 @@ body.measure #duplexArea{display:block;position:absolute;left:-10000px;top:0}
 <nav class="toolbar"><div class="tb-in">
   <a class="home" href="../">← Checklists</a>
   <span class="brand">Wolfi's · Final Check</span>
-  <div class="tb-btns">
-    <button class="tbtn" id="bReset" type="button" title="Clear all ticks and answers for the next bike">↺ Reset</button>
-    <button class="tbtn wa" id="bWaPhoto" type="button">📷 WhatsApp photo</button>
-    <button class="tbtn wa" id="bWaText" type="button">💬 WhatsApp text</button>
-  </div>
+  <button class="topreset" id="bReset" type="button" title="Clear all ticks and text">↺ Reset</button>
 </div></nav>
 
 <div class="stage" id="stage"><div class="zoom" id="zoom"><div class="sheet" id="sheet"><div class="content" id="content"></div></div></div></div>
+<div class="sharewrap"><div class="share">
+  <button class="sbtn photo" id="bWaPhoto" type="button">📷 Send to WhatsApp as photo</button>
+  <a class="sbtn text" id="bWaText" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">💬 Send to WhatsApp as text</a>
+  <p class="share-hint">Send to the DXQ Workshop WhatsApp group.</p>
+</div></div>
 <div id="printArea"></div>
 <div id="duplexArea"></div>
 
@@ -881,7 +893,9 @@ function shareWhatsAppPhoto(){
   download(f);
   toast("Photo saved — open WhatsApp and attach it");
 }
-document.getElementById("bWaText").onclick = shareWhatsAppText;
+var waT = document.getElementById("bWaText");
+function waHref(){ waT.href = "https://wa.me/?text=" + encodeURIComponent(buildMessage()); }
+["pointerdown","focus","click"].forEach(function(ev){ waT.addEventListener(ev, waHref); });
 document.getElementById("bWaPhoto").onclick = shareWhatsAppPhoto;
 
 /* ---------- toolbar ---------- */

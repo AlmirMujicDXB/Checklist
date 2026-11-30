@@ -64,7 +64,7 @@ dialog .btn.wa{grid-column:auto}
 #shot{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;margin-top:12px;-webkit-touch-callout:default}
 #photoDlg{max-width:440px;width:calc(100% - 24px);max-height:92vh;overflow:auto}
 #photoDlg ol{padding-left:20px;margin:8px 0 0;font-size:15px}
-.btn.go{grid-column:1/-1;background:transparent;border:2px solid #111;color:var(--ink)}
+.btn.go{width:100%;max-width:640px;margin:6px auto 0;background:transparent;border:2px solid #111;color:var(--ink)}
 .hint{font-size:14px;color:var(--mute);margin:10px 0 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
@@ -72,13 +72,31 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);co
 dialog::backdrop{background:#0008}
 dialog .row{display:flex;gap:10px;margin-top:16px}dialog .row .btn{flex:1}
 @media(prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+/* reset button in the top bar – same on every checklist */
+.topreset{flex:none;min-height:42px;padding:0 14px;border-radius:10px;border:2px solid #ffd200;background:transparent;color:#ffd200;font:700 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;white-space:nowrap}
+.topreset:hover{background:#ffd200;color:#111}
+.topreset.armed{background:#c62828;border-color:#c62828;color:#fff}
+.topreset:focus-visible{outline:3px solid #ffd200;outline-offset:2px}
+@media print{.topreset{display:none!important}}
+/* shared share buttons – same on every checklist */
+.share{display:grid;gap:10px;max-width:640px;margin:22px auto 10px;padding:0 2px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 14px;border-radius:12px;border:2px solid #111;font:700 16px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sbtn:active{transform:scale(.98)}
+.sbtn.photo{background:#111;color:#fff}
+.sbtn.text{background:#ffd200;border-color:#ffd200;color:#111}
+.sbtn.reset{background:#fff;color:#111;border-color:#dcdcd6}
+.sbtn.reset.armed{background:#c62828;border-color:#c62828;color:#fff}
+.sbtn:focus-visible{outline:3px solid #111;outline-offset:2px}
+.share-hint{margin:2px 0 0;font:400 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#666;text-align:center}
+@media print{.share{display:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a class="sitehome" id="sitehome" href="../">← Checklists</a>
-  <div class="brand">WOLFI'S · DXQ FACILITY</div>
+  <div class="brand">WOLFI'S · DXQ FACILITY CHECKLIST</div>
   <button class="back hidden" id="back" type="button">← All checklists</button>
+  <button class="topreset hidden" id="reset" type="button">↺ Reset</button>
 </div></header>
 
 <section class="wrap home" id="home">
@@ -109,18 +127,16 @@ dialog .row{display:flex;gap:10px;margin-top:16px}dialog .row .btn{flex:1}
   <h2>Notes / issues</h2>
   <textarea id="notes" placeholder="Anything to report?"></textarea>
 
-  <div class="actions">
-    <button class="btn wa" id="photo" type="button">📷 Send to WhatsApp as photo</button>
-    <a class="btn wa tx" id="wa" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">💬 Send to WhatsApp as text</a>
-    <button class="btn" id="copy" type="button">Copy text</button>
-    <button class="btn" id="reset" type="button">Clear list</button>
-    <button class="btn go" id="go" type="button"></button>
-  </div>
-  <p class="hint">Send or paste this checklist into the DXQ Workshop WhatsApp group.</p>
+  <div class="share">
+  <button class="sbtn photo" id="photo" type="button">📷 Send to WhatsApp as photo</button>
+  <a class="sbtn text" id="wa" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">💬 Send to WhatsApp as text</a>
+  <p class="share-hint">Send to the DXQ Workshop WhatsApp group.</p>
+</div>
+  <button class="btn go" id="go" type="button"></button>
 </main>
 
-<dialog id="dlg"><p style="margin:0">Clear all ticks, name and notes on this checklist?</p>
-  <div class="row"><button class="btn" id="no" type="button">Cancel</button><button class="btn" id="yes" type="button">Clear</button></div></dialog>
+<dialog id="dlg"><p style="margin:0">Reset? This clears all ticks, name and notes on this checklist.</p>
+  <div class="row"><button class="btn" id="no" type="button">Cancel</button><button class="btn" id="yes" type="button">Reset</button></div></dialog>
 <dialog id="photoDlg"><b>Checklist photo</b>
   <ol id="photoSteps"><li>Press and hold the photo → <b>Save image</b> (or Share).</li><li>Tap <b>Open WhatsApp</b> and attach it in the DXQ Workshop group.</li></ol>
   <img id="shot" alt="Checklist photo">
@@ -244,7 +260,7 @@ function homeStats(){for(const m of ["opening","closing"]){const total=LISTS[m].
  $("n-"+m).textContent=done+"/"+total;$("b-"+m).style.width=(done/total*100)+"%";
  $("st-"+m).textContent=done===total?"All done today"+(store[m].who?" · "+store[m].who:""):done?"In progress"+(store[m].who?" · "+store[m].who:""):"Not started"}}
 function setMode(m){const home=!LISTS[m];
- $("home").classList.toggle("hidden",!home);$("sitehome").classList.toggle("hidden",!home);$("view").classList.toggle("hidden",home);$("back").classList.toggle("hidden",home);
+ $("home").classList.toggle("hidden",!home);$("sitehome").classList.toggle("hidden",!home);$("view").classList.toggle("hidden",home);$("back").classList.toggle("hidden",home);$("reset").classList.toggle("hidden",home);
  const h=home?"home":m;if(location.hash!=="#"+h){try{history.replaceState(null,"","#"+h)}catch(e){location.hash=h}}
  if(home){document.title="DXQ Workshop Facility Checklist";homeStats()}else{mode=m;render()}
  window.scrollTo(0,0)}
@@ -256,13 +272,12 @@ $("notes").addEventListener("input",e=>{store[mode].notes=e.target.value;save();
 $("tab-opening").addEventListener("click",()=>setMode("opening"));
 $("tab-closing").addEventListener("click",()=>setMode("closing"));
 $("go").addEventListener("click",()=>setMode(mode==="opening"?"closing":"opening"));
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text());toast("Copied – paste it in WhatsApp")}catch(e){toast("Copy blocked – use the WhatsApp button")}});
 $("reset").addEventListener("click",()=>{const d=$("dlg");if(d.showModal)d.showModal()});
 $("photo").addEventListener("click",sendPhoto);
 ["pointerdown","focus"].forEach(ev=>$("wa").addEventListener(ev,()=>{$("wa").href="https://api.whatsapp.com/send?text="+encodeURIComponent(text())}));
 $("photoClose").addEventListener("click",()=>$("photoDlg").close());
 $("no").addEventListener("click",()=>$("dlg").close());
-$("yes").addEventListener("click",()=>{store[mode]=blank();save();render();$("dlg").close();toast("Checklist cleared")});
+$("yes").addEventListener("click",()=>{store[mode]=blank();save();render();$("dlg").close();toast("Checklist reset")});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);const cur=$("view").classList.contains("hidden")?"home":mode;if(h!==cur)setMode(h)});
 $("back").addEventListener("click",()=>setMode("home"));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.go)));

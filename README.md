@@ -23,7 +23,7 @@ All checklists ask for the workshop password once per phone (`gate.js`). To chan
 ## Using the Final Check (HTML)
 
 - Tick **OK** or **FIX** (big tick boxes), pick from dropdowns, type notes. Picking an answer in 9.1 fills in the time automatically; the "message sent" line only appears if the call failed.
-- **WhatsApp photo** opens the phone's share menu with a picture of the filled-in checklist — pick WhatsApp. **WhatsApp text** opens WhatsApp with a written summary.
-- **Reset** clears all ticks and answers for the next bike.
+- **↺ Reset** (top bar) clears all ticks and answers for the next bike.
+- **📷 Send to WhatsApp as photo** / **💬 Send to WhatsApp as text** (bottom) — the same two buttons on every checklist.
 - For printing, use the A4 2-sided PDF from the home page.
 - Answers save in the browser you're using until you press Reset.
