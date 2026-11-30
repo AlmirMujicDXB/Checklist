@@ -68,80 +68,28 @@ footer b{color:var(--k)}
 
 <main>
   <div class="wrap">
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid">
+<!-- ADD A NEW CHECKLIST: copy one card block below and change the text and links -->
+      <div class="card">
+        <a class="band" href="final-check/" style="text-decoration:none"><span class="num">1</span><h2>Final Check</h2></a>
+        <div class="body"><p>Pre-delivery / handover inspection — complete before every bike is handed to the customer.</p><div class="tags"><span>Workshop</span><span>Handover</span><span>A4 2-sided</span></div></div>
+        <div class="acts"><a class="btn open" href="final-check/">Open checklist</a><a class="btn pdf" href="final-check/Wolfis-Final-Check-A4-2-sided.pdf" target="_blank" rel="noopener">Print PDF</a></div>
+      </div>
+      <div class="card">
+        <a class="band" href="daily-inspection/" style="text-decoration:none"><span class="num">2</span><h2>Daily Inspection</h2></a>
+        <div class="body"><p>Daily team check — workstation clean, tools complete, own checklist done. Send the report on WhatsApp.</p><div class="tags"><span>Workshop</span><span>Daily</span><span>Phone</span></div></div>
+        <div class="acts"><a class="btn open" href="daily-inspection/">Open checklist</a></div>
+      </div>
+      <div class="card">
+        <a class="band" href="dxq-facility/#home" style="text-decoration:none"><span class="num">3</span><h2>DXQ Workshop Facility</h2></a>
+        <div class="body"><p>Opening and closing checks for the DXQ workshop — power, equipment, counter, workstation and bikes. Send as a WhatsApp photo or text.</p><div class="tags"><span>Facility</span><span>Opening</span><span>Closing</span><span>Phone</span></div></div>
+        <div class="acts"><a class="btn open" href="dxq-facility/#home">Open checklist</a></div>
+      </div>
+      <div class="card soon"><div class="plus">+</div><b>More checklists coming soon</b></div>
+    </div>
   </div>
 </main>
 
 <footer><b>Wolfi's Bike Shop</b> · Workshop quality control · Every bike, every time</footer>
-
-<script>
-/*
-  ADD A NEW CHECKLIST HERE
-  1. Put the checklist in its own folder, e.g.  pre-service/index.html
-  2. Copy one of the blocks below and change the text and links.
-  Cards appear on the home page in this order.
-*/
-var CHECKLISTS = [
-  {
-    title: "Final Check",
-    text:  "Pre-delivery / handover inspection — complete before every bike is handed to the customer.",
-    tags:  ["Workshop", "Handover", "A4 2-sided"],
-    open:  "final-check/",
-    pdf:   "final-check/Wolfis-Final-Check-A4-2-sided.pdf"
-  },
-  {
-    title: "Daily Inspection",
-    text:  "Daily team check — workstation clean, tools complete, own checklist done. Send the report on WhatsApp.",
-    tags:  ["Workshop", "Daily", "Phone"],
-    open:  "daily-inspection/",
-    pdf:   ""
-  },
-  {
-    title: "DXQ Workshop Facility",
-    text:  "Opening and closing checks for the DXQ workshop — power, equipment, counter, workstation and bikes. Send as a WhatsApp photo or text.",
-    tags:  ["Facility", "Opening", "Closing", "Phone"],
-    open:  "dxq-facility/#home",
-    pdf:   ""
-  }
-  // ,{
-  //   title: "Pre-Service Check",
-  //   text:  "Check-in questions and condition check when a bike is booked in.",
-  //   tags:  ["Workshop", "Check-in"],
-  //   open:  "pre-service/",
-  //   pdf:   ""
-  // }
-];
-
-(function(){
-  var grid = document.getElementById("grid");
-  function el(t, c, txt){ var e = document.createElement(t); if(c) e.className = c; if(txt != null) e.textContent = txt; return e; }
-
-  CHECKLISTS.forEach(function(c, i){
-    var card = el("div", "card");
-    var band = el("a", "band"); band.href = c.open; band.style.textDecoration = "none";
-    band.appendChild(el("span", "num", String(i + 1)));
-    band.appendChild(el("h2", null, c.title));
-    card.appendChild(band);
-
-    var body = el("div", "body");
-    body.appendChild(el("p", null, c.text || ""));
-    if(c.tags && c.tags.length){
-      var tg = el("div", "tags"); c.tags.forEach(function(t){ tg.appendChild(el("span", null, t)); }); body.appendChild(tg);
-    }
-    card.appendChild(body);
-
-    var acts = el("div", "acts");
-    var o = el("a", "btn open", "Open checklist"); o.href = c.open; acts.appendChild(o);
-    if(c.pdf){ var p = el("a", "btn pdf", "Print PDF"); p.href = c.pdf; p.target = "_blank"; p.rel = "noopener"; acts.appendChild(p); }
-    card.appendChild(acts);
-    grid.appendChild(card);
-  });
-
-  var soon = el("div", "card soon");
-  soon.appendChild(el("div", "plus", "+"));
-  soon.appendChild(el("b", null, "More checklists coming soon"));
-  grid.appendChild(soon);
-})();
-</script>
 </body>
 </html>

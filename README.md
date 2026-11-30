@@ -17,7 +17,7 @@ All checklists ask for the workshop password once per phone (`gate.js`). To chan
 ## Adding a new checklist
 
 1. Put it in its own folder, e.g. `pre-service/index.html`, and add `<script src="../gate.js"></script>` in its `<head>` for the password.
-2. In the root `index.html`, add an entry to the `CHECKLISTS` list (there's a commented example to copy).
+2. In the root `index.html`, copy one card block inside `<div class="grid">` and change the number, text and links.
 3. Commit and push — the new card appears on the home page.
 
 ## Using the Final Check (HTML)
