@@ -87,6 +87,7 @@ dialog .row{display:flex;gap:10px;margin-top:16px}dialog .row .btn{flex:1}
 .sbtn:active{transform:scale(.98)}
 .sbtn.photo{background:#111;color:#fff}
 .sbtn.text{background:#ffd200;border-color:#ffd200;color:#111}
+.sbtn.save{background:#fff;color:#111;border-color:#111}
 .sbtn.reset{background:#fff;color:#111;border-color:#dcdcd6}
 .sbtn.reset.armed{background:#c62828;border-color:#c62828;color:#fff}
 .sbtn:focus-visible{outline:3px solid #111;outline-offset:2px}
@@ -133,6 +134,7 @@ dialog .row{display:flex;gap:10px;margin-top:16px}dialog .row .btn{flex:1}
   <div class="share">
   <button class="sbtn photo" id="photo" type="button">📷 Send to WhatsApp as photo</button>
   <a class="sbtn text" id="wa" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">💬 Send to WhatsApp as text</a>
+  <button class="sbtn save" id="savePhoto" type="button">⬇ Save photo to phone</button>
   <p class="share-hint">Send to the DXQ Workshop WhatsApp group.</p>
 </div>
   <button class="btn go" id="go" type="button"></button>
@@ -277,6 +279,21 @@ $("tab-closing").addEventListener("click",()=>setMode("closing"));
 $("go").addEventListener("click",()=>setMode(mode==="opening"?"closing":"opening"));
 $("reset").addEventListener("click",()=>{const d=$("dlg");if(d.showModal)d.showModal()});
 $("photo").addEventListener("click",sendPhoto);
+$("savePhoto").addEventListener("click",async()=>{try{await document.fonts.ready}catch(e){}savePngToPhone(drawPhoto(),`DXQ-${mode}-${dayKey}.png`,()=>toast("Photo saved to your phone"))});
+/* Save photo to phone: iPhone/iPad open the share sheet (tap "Save Image" to put it in Photos); Android and computers download it */
+function savePngToPhone(canvas, name, done){
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  canvas.toBlob(function(blob){
+    try{
+      var f = new File([blob], name, {type:"image/png"});
+      if(ios && navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(function(){}); return; }
+    }catch(e){}
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 300);
+    if(done) done();
+  }, "image/png");
+}
+
 ["pointerdown","focus"].forEach(ev=>$("wa").addEventListener(ev,()=>{$("wa").href="https://api.whatsapp.com/send?text="+encodeURIComponent(text())}));
 $("photoClose").addEventListener("click",()=>$("photoDlg").close());
 $("no").addEventListener("click",()=>$("dlg").close());
