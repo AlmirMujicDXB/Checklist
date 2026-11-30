@@ -27,3 +27,10 @@ All checklists ask for the workshop password once per phone (`gate.js`). To chan
 - **📷 Send to WhatsApp as photo** / **💬 Send to WhatsApp as text** (bottom) — the same two buttons on every checklist.
 - For printing, use the A4 2-sided PDF from the home page.
 - Answers save in the browser you're using until you press Reset.
+
+## Changing the Final Check wording
+
+The checklist text lives in `DEFAULT` near the top of the script in `final-check/index.html`. Every phone always shows that text (old edited copies saved on a phone are ignored; ticks already filled in are kept).
+
+To rebuild the printable PDF after changing the wording, open `final-check/#duplex` in Chrome and print to PDF (A4, margins none, background graphics on), then replace `final-check/Wolfis-Final-Check-A4-2-sided.pdf`.
+
