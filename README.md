@@ -19,5 +19,6 @@ Live site: https://almirmujicdxb.github.io/Checklist/
 
 - **Fill in** – tick OK or FIX, pick from dropdowns, type notes. Picking an answer in 9.1 fills in the time automatically; the "message sent" line only appears if the call failed.
 - **Edit checklist** – click any text to rename it; add items as a **Tick**, **Dropdown** or **Text** field; move or delete items and sections; set "Show only if" rules.
+- **Share** – *Save photo* saves a picture of the filled-in checklist (on iPhone choose "Save Image" to put it in Photos); *WhatsApp text* opens WhatsApp with a written summary; *WhatsApp photo* opens the phone's share menu — pick WhatsApp.
 - **Print** – *A4 big boxes* (2-sided laminate layout), *A4*, *A5*, or *2 × A5 on A4*.
 - Changes save in the browser you're using. Use **Export** / **Import** to back up or move your version, and **Reset** to go back to the original.

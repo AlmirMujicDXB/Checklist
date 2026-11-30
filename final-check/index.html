@@ -36,6 +36,12 @@ body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--k);backgro
 .lnk.on{color:var(--y);border-bottom-color:var(--y);font-weight:800}
 .lnk.strong{color:var(--y);font-weight:800}
 .lnk.warn:hover{color:#ff8a8a;border-bottom-color:#ff8a8a}
+.lnk.wa{color:#4ade80}
+.lnk.wa:hover{color:#25d366;border-bottom-color:#25d366}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--k);color:var(--y);font-weight:700;font-size:14px;
+  padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50;white-space:nowrap;border:1px solid #333}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{#toast{display:none}}
 .lnk:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .toolbar input[type=file]{display:none}
 .helpbar{max-width:900px;margin:12px auto 0;font-size:13px;color:#444;padding:0 16px;line-height:1.45}
@@ -219,6 +225,9 @@ body.measure #duplexArea{display:block;position:absolute;left:-10000px;top:0}
     </div>
     <div class="grp"><span class="gl">File</span>
       <label class="lnk" title="Upload your logo for the header">Logo<input type="file" id="fLogo" accept="image/*"></label><button class="lnk" id="bExport">Export</button><label class="lnk">Import<input type="file" id="fImport" accept=".json,application/json"></label>
+    </div>
+    <div class="grp"><span class="gl">Share</span>
+      <button class="lnk" id="bSavePhoto" title="Save the filled-in checklist as a picture">Save photo</button><button class="lnk wa" id="bWaText">WhatsApp text</button><button class="lnk wa" id="bWaPhoto">WhatsApp photo</button>
     </div>
     <div class="grp"><span class="gl">Print</span>
       <button class="lnk strong" id="bPrintDuplex" title="2 pages, big tick boxes — print double-sided and laminate">A4 big boxes</button><button class="lnk" id="bPrintA4">A4</button><button class="lnk" id="bPrintA5">A5</button><button class="lnk" id="bPrint2">2 × A5 on A4</button>
@@ -689,6 +698,185 @@ function doPrint(two){
   if(wasEdit){ /* stay in fill mode after printing so the sheet looks right */ }
 }
 window.addEventListener("afterprint", function(){ setLayout(false); fit(); });
+
+/* ---------- share: photo + WhatsApp ---------- */
+function ansText(it){
+  var a = S.answers[it.id];
+  if(it.t === "tick") return a === "ok" ? "OK" : a === "fix" ? "FIX" : "";
+  if(it.t === "select") return a || "";
+  if(it.t === "text"){
+    if(it.f && it.f.length){
+      a = (a && typeof a === "object") ? a : {};
+      var parts = it.f.map(function(f, i){ return a[i] ? f + " " + a[i] : ""; }).filter(Boolean);
+      return parts.join(" · ");
+    }
+    return typeof a === "string" ? a.trim() : "";
+  }
+  return "";
+}
+function shownItems(sec){ return sec.items.filter(function(it){ return !condState(it); }); }
+function todayStr(){ var d = new Date(); return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+function jobNo(){ return (S.answers.info0 || "").trim(); }
+function fileName(){ var j = jobNo().replace(/[^\w-]+/g, ""); var d = new Date(); return "Final-Check" + (j ? "-" + j : "") + "-" + d.getFullYear() + ("0"+(d.getMonth()+1)).slice(-2) + ("0"+d.getDate()).slice(-2) + ".png"; }
+
+function buildMessage(){
+  var t = "*WOLFI'S BIKE SHOP – " + (S.title || "Final Check").toUpperCase() + "*\n";
+  S.info.forEach(function(l, i){ var v = (S.answers["info"+i] || "").trim(); if(v) t += l + ": *" + v + "*\n"; });
+  var fixes = 0;
+  S.sections.forEach(function(sec, si){
+    t += "\n*" + (si+1) + ". " + sec.title + "*\n";
+    sec.items.forEach(function(it, ii){
+      if(condState(it)) return;
+      var v = ansText(it);
+      if(it.t === "tick"){
+        if(v === "FIX") fixes++;
+        t += (v === "OK" ? "✅ " : v === "FIX" ? "🔧 FIX – " : "⏳ ") + it.l + "\n";
+      } else {
+        t += "• " + it.l + ": " + (v || "—") + "\n";
+      }
+    });
+  });
+  t += "\n*Result:* " + (S.result === "ready" ? "✅ READY FOR CUSTOMER" : S.result === "notready" ? "❌ NOT READY – see notes" : "⏳ not set") + (fixes ? "  (" + fixes + " to fix)" : "") + "\n";
+  S.sign.forEach(function(l, i){ var v = (S.answers["sig"+i] || "").trim(); if(v) t += l + ": " + v + "\n"; });
+  return t;
+}
+
+/* draws the filled-in checklist as a clean report image */
+function drawReport(){
+  var W = 1080, P = 54, CW = W - P*2;
+  var FF = 'Inter, "Segoe UI", Roboto, Arial, sans-serif';
+  var Y = "#FFD100", K = "#111111", GREEN = "#15803d", RED = "#d62828", GREY = "#8a8a8a";
+  var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+  function font(sz, w, it){ ctx.font = (it ? "italic " : "") + (w || 400) + " " + sz + "px " + FF; }
+  function wrap(text, maxW){
+    var words = String(text).split(/\s+/), lines = [], cur = "";
+    words.forEach(function(w){ var t = cur ? cur + " " + w : w; if(ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; });
+    if(cur) lines.push(cur); return lines;
+  }
+  function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
+  function pill(xr, yc, txt, bg, fg){ font(24, 800); var w = ctx.measureText(txt).width + 34; rr(xr - w, yc - 22, w, 44, 22); ctx.fillStyle = bg; ctx.fill(); ctx.fillStyle = fg; ctx.textBaseline = "middle"; ctx.fillText(txt, xr - w + 17, yc + 1); return w; }
+
+  function layout(draw){
+    var y = P;
+    ctx.textBaseline = "alphabetic";
+    /* header */
+    var hh = 170;
+    if(draw){
+      rr(P, y, CW, hh, 18); ctx.fillStyle = K; ctx.fill();
+      ctx.save(); rr(P, y, CW, hh, 18); ctx.clip(); ctx.fillStyle = Y; ctx.fillRect(P, y, 290, hh); ctx.restore();
+      ctx.fillStyle = K; ctx.textAlign = "center"; font(54, 900, true); ctx.fillText(S.shop || "WOLFI'S", P + 145, y + 92);
+      font(17, 800); ctx.fillText((S.shopSub || "BIKE SHOP").split("").join(" "), P + 145, y + 122); ctx.textAlign = "left";
+      ctx.fillStyle = Y; font(54, 900); ctx.fillText((S.title || "Final Check").toUpperCase(), P + 320, y + 80);
+      ctx.fillStyle = "#e6e6e6"; font(22, 500);
+      wrap(S.subtitle || "", CW - 345).slice(0, 2).forEach(function(l, i){ ctx.fillText(l, P + 320, y + 118 + i*28); });
+    }
+    y += hh + 58;
+    /* info */
+    font(22, 800);
+    var infoTxt = S.info.map(function(l, i){ return [l.toUpperCase(), (S.answers["info"+i] || "—")]; });
+    var x = P;
+    infoTxt.forEach(function(p){
+      font(20, 800); var lw = ctx.measureText(p[0]).width; font(28, 700); var vw = ctx.measureText(p[1]).width;
+      if(x + lw + vw + 20 > P + CW){ x = P; y += 46; }
+      if(draw){ ctx.fillStyle = "#555"; font(20, 800); ctx.fillText(p[0], x, y); ctx.fillStyle = K; font(28, 700); ctx.fillText(p[1], x + lw + 12, y); }
+      x += lw + vw + 60;
+    });
+    y += 40;
+    /* sections */
+    S.sections.forEach(function(sec, si){
+      var items = shownItems(sec); if(!items.length) return;
+      y += 18;
+      if(draw){
+        rr(P, y - 30, 42, 40, 8); ctx.fillStyle = K; ctx.fill(); ctx.fillStyle = Y; font(24, 900); ctx.textAlign = "center"; ctx.fillText(String(si+1), P + 21, y - 1); ctx.textAlign = "left";
+        ctx.fillStyle = K; font(26, 900); ctx.fillText(sec.title.toUpperCase(), P + 56, y);
+        ctx.fillRect(P, y + 14, CW, 3);
+      }
+      y += 26;
+      sec.items.forEach(function(it, ii){
+        if(condState(it)) return;
+        var v = ansText(it), right = 230;
+        var isBlock = it.t === "text" && !(it.f && it.f.length);
+        font(26, 700);
+        var lines = wrap(it.l, CW - 70 - (isBlock ? 0 : right));
+        var hint = (it.t === "tick" && it.h) ? it.h : "";
+        font(19, 400); var hl = hint ? wrap(hint, CW - 70 - right) : [];
+        var vl = []; if(isBlock && v){ font(24, 500); vl = wrap(v, CW - 70); }
+        var rowH = 22 + lines.length * 32 + hl.length * 25 + vl.length * 32 + 14;
+        if(draw){
+          var ty = y + 22 + 24;
+          ctx.fillStyle = GREY; font(22, 700); ctx.fillText((si+1) + "." + (ii+1), P, ty);
+          ctx.fillStyle = K; font(26, 700); lines.forEach(function(l, k){ ctx.fillText(l, P + 70, ty + k*32); });
+          var hy = ty + lines.length * 32 - 6;
+          ctx.fillStyle = "#666"; font(19, 400); hl.forEach(function(l, k){ ctx.fillText(l, P + 70, hy + k*25); });
+          ctx.fillStyle = "#222"; font(24, 500); vl.forEach(function(l, k){ ctx.fillText(l, P + 70, hy + 4 + k*32); });
+          var yc = y + rowH/2, xr = P + CW;
+          if(it.t === "tick") pill(xr, yc, v === "OK" ? "✓  OK" : v === "FIX" ? "✗  FIX" : "—", v === "OK" ? GREEN : v === "FIX" ? RED : "#e6e6e6", v ? "#fff" : "#777");
+          else if(!isBlock){ ctx.textBaseline = "middle"; ctx.textAlign = "right"; font(24, 700); ctx.fillStyle = v ? K : "#999"; ctx.fillText(v || "—", xr, yc); ctx.textAlign = "left"; }
+          else if(!v){ ctx.fillStyle = "#999"; font(24, 500); ctx.fillText("—", P + 70, hy + 4); }
+          ctx.textBaseline = "alphabetic";
+          ctx.fillStyle = "#e4e4e4"; ctx.fillRect(P, y + rowH - 1, CW, 1);
+        }
+        y += rowH + (isBlock && !v ? 26 : 0);
+      });
+      y += 14;
+    });
+    /* result */
+    y += 10;
+    var res = S.result === "ready" ? ["✓  READY FOR CUSTOMER", Y, K] : S.result === "notready" ? ["✗  NOT READY — SEE NOTES", RED, "#fff"] : ["RESULT NOT SET", "#e6e6e6", "#555"];
+    if(draw){ rr(P, y, CW, 76, 14); ctx.fillStyle = res[1]; ctx.fill(); ctx.fillStyle = res[2]; font(32, 900); ctx.textBaseline = "middle"; ctx.fillText(res[0], P + 28, y + 39); ctx.textBaseline = "alphabetic"; }
+    y += 76 + 40;
+    /* sign-off */
+    var colW = CW / Math.max(1, S.sign.length);
+    S.sign.forEach(function(l, i){
+      if(draw){
+        var cx = P + i*colW;
+        ctx.fillStyle = "#555"; font(18, 800); wrap(l.toUpperCase(), colW - 20).slice(0,2).forEach(function(t, k){ ctx.fillText(t, cx, y + k*22); });
+        ctx.fillStyle = K; font(28, 700); ctx.fillText(S.answers["sig"+i] || "—", cx, y + 62);
+      }
+    });
+    y += 90;
+    if(draw){ ctx.fillStyle = GREY; font(18, 500); ctx.textAlign = "center"; ctx.fillText("Wolfi's Bike Shop · Workshop quality control · " + todayStr(), W/2, y + 10); ctx.textAlign = "left"; }
+    return y + 10 + P;
+  }
+  cv.width = W; cv.height = 2000;
+  var H = Math.ceil(layout(false));
+  cv.width = W; cv.height = H;
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  layout(true);
+  return cv;
+}
+function canvasFile(cv){
+  var data = cv.toDataURL("image/png"), bin = atob(data.split(",")[1]), arr = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+  var name = fileName();
+  try{ return {file: new File([arr], name, {type:"image/png"}), url: data, name: name}; }
+  catch(e){ return {file: null, url: data, name: name}; }
+}
+function download(f){ var a = document.createElement("a"); a.href = f.url; a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 300); }
+function canShareFile(f){ try{ return !!(f.file && navigator.canShare && navigator.canShare({files:[f.file]})); }catch(e){ return false; } }
+var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function toast(msg){
+  var t = document.getElementById("toast"); if(!t){ t = el("div"); t.id = "toast"; document.body.appendChild(t); }
+  t.textContent = msg; t.className = "show"; clearTimeout(t._h); t._h = setTimeout(function(){ t.className = ""; }, 2600);
+}
+function savePhoto(){
+  var f = canvasFile(drawReport());
+  /* iPhone/iPad: the share sheet has "Save Image", which puts it in Photos */
+  if(isIOS && canShareFile(f)){ navigator.share({files:[f.file]}).catch(function(){}); return; }
+  download(f); toast("Photo saved — " + f.name);
+}
+function shareWhatsAppText(){
+  window.open("https://wa.me/?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
+}
+function shareWhatsAppPhoto(){
+  var f = canvasFile(drawReport());
+  if(canShareFile(f)){ navigator.share({files:[f.file], title:"Final Check"}).catch(function(){}); toast("Choose WhatsApp to send the photo"); return; }
+  download(f);
+  toast("Photo saved — open WhatsApp and attach it");
+}
+document.getElementById("bSavePhoto").onclick = savePhoto;
+document.getElementById("bWaText").onclick = shareWhatsAppText;
+document.getElementById("bWaPhoto").onclick = shareWhatsAppPhoto;
 
 /* ---------- toolbar ---------- */
 function setMode(){
