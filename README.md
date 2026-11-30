@@ -6,6 +6,7 @@ Live site: https://almirmujicdxb.github.io/Checklist/
 |---|---|
 | `index.html` | **Checklists** home page — one card per checklist. |
 | `final-check/` | **Final Check** — pre-delivery / handover inspection. |
+| `daily-inspection/` | **Daily Inspection** — daily team check (workstation, tools, own checklist), sent on WhatsApp. |
 | `final-check/Wolfis-Final-Check-A4-2-sided.pdf` | Print on A4 at 100% / "Actual size", **double-sided, flip on long edge**, then laminate and use with a whiteboard marker. |
 
 ## Adding a new checklist
