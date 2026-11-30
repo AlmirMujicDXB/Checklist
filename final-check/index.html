@@ -20,20 +20,23 @@ body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--k);backgro
      -webkit-print-color-adjust:exact;print-color-adjust:exact}
 
 /* ---------- Toolbar (screen only) ---------- */
-.toolbar{position:sticky;top:0;z-index:20;background:var(--k);color:#fff;display:flex;flex-wrap:wrap;
-  gap:8px;align-items:center;padding:10px 16px;border-bottom:4px solid var(--y)}
-.toolbar a.home{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:7px 10px;border-radius:6px;background:#2a2a2a}
-.toolbar a.home:hover{background:var(--y);color:var(--k)}
-.toolbar .brand{font-weight:900;letter-spacing:.04em;color:var(--y);margin-right:10px;font-size:15px}
-.toolbar button,.toolbar label.btn{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;
-  background:#2a2a2a;color:#fff}
-.toolbar button:hover,.toolbar label.btn:hover{background:#3a3a3a}
-.toolbar button.primary{background:var(--y);color:var(--k)}
-.toolbar button.primary:hover{background:#ffe04d}
-.seg{display:inline-flex;background:#2a2a2a;border-radius:7px;padding:2px}
-.seg button{background:transparent}
-.seg button.on{background:var(--y);color:var(--k)}
-.toolbar .sp{flex:1}
+.toolbar{position:sticky;top:0;z-index:20;background:var(--k);color:#fff;border-bottom:4px solid var(--y);padding:10px 20px 12px;font-size:13px}
+.tb-top{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.toolbar a.home{color:#bbb;text-decoration:none;font-weight:600}
+.toolbar a.home:hover{color:var(--y);text-decoration:underline;text-underline-offset:3px}
+.toolbar .brand{font-weight:900;letter-spacing:.06em;color:var(--y);font-size:15px;text-transform:uppercase}
+.tb-groups{display:flex;flex-wrap:wrap;gap:6px 0}
+.grp{display:flex;align-items:baseline;flex-wrap:wrap;gap:0;padding-right:16px;margin-right:16px;border-right:1px solid #333}
+.grp:last-child{border-right:0;margin-right:0;padding-right:0}
+.gl{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#777;margin-right:10px}
+.lnk{font:inherit;font-size:13px;font-weight:600;background:none;border:0;padding:2px 0;margin:0;color:#e6e6e6;cursor:pointer;
+  text-decoration:none;border-bottom:2px solid transparent;line-height:1.4}
+.lnk + .lnk{margin-left:14px}
+.lnk:hover{color:var(--y);border-bottom-color:var(--y)}
+.lnk.on{color:var(--y);border-bottom-color:var(--y);font-weight:800}
+.lnk.strong{color:var(--y);font-weight:800}
+.lnk.warn:hover{color:#ff8a8a;border-bottom-color:#ff8a8a}
+.lnk:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .toolbar input[type=file]{display:none}
 .helpbar{max-width:900px;margin:12px auto 0;font-size:13px;color:#444;padding:0 16px;line-height:1.45}
 .helpbar b{color:var(--k)}
@@ -202,27 +205,28 @@ body.measure #duplexArea{display:block;position:absolute;left:-10000px;top:0}
 </head>
 <body>
 
-<div class="toolbar">
-  <a class="home" href="../" title="All checklists">← Checklists</a>
-  <span class="brand">WOLFI'S · FINAL CHECK</span>
-  <div class="seg" role="group" aria-label="Mode">
-    <button id="mFill" class="on">Fill in</button>
-    <button id="mEdit">Edit checklist</button>
+<nav class="toolbar">
+  <div class="tb-top">
+    <a class="home" href="../">← Checklists</a>
+    <span class="brand">Wolfi's · Final Check</span>
   </div>
-  <button id="bAddSec" title="Add a new section">+ Section</button>
-  <button id="bClear" title="Clear all ticks and text">Clear answers</button>
-  <span class="sp"></span>
-  <label class="btn" title="Upload your logo for the header">Logo<input type="file" id="fLogo" accept="image/*"></label>
-  <button id="bExport">Export</button>
-  <label class="btn">Import<input type="file" id="fImport" accept=".json,application/json"></label>
-  <button id="bReset" title="Go back to the original Wolfi's checklist">Reset</button>
-  <button id="bPrintDuplex" class="primary" title="2 pages, big tick boxes — print double-sided and laminate">Print A4 big boxes</button>
-  <button id="bPrintA4" class="primary">Print A4</button>
-  <button id="bPrintA5" class="primary">Print A5</button>
-  <button id="bPrint2" class="primary">Print 2 × A5 on A4</button>
-</div>
+  <div class="tb-groups">
+    <div class="grp"><span class="gl">Mode</span>
+      <button class="lnk on" id="mFill">Fill in</button><button class="lnk" id="mEdit">Edit checklist</button>
+    </div>
+    <div class="grp"><span class="gl">Checklist</span>
+      <button class="lnk" id="bAddSec">Add section</button><button class="lnk" id="bClear">Clear answers</button><button class="lnk warn" id="bReset" title="Go back to the original Wolfi's checklist">Reset</button>
+    </div>
+    <div class="grp"><span class="gl">File</span>
+      <label class="lnk" title="Upload your logo for the header">Logo<input type="file" id="fLogo" accept="image/*"></label><button class="lnk" id="bExport">Export</button><label class="lnk">Import<input type="file" id="fImport" accept=".json,application/json"></label>
+    </div>
+    <div class="grp"><span class="gl">Print</span>
+      <button class="lnk strong" id="bPrintDuplex" title="2 pages, big tick boxes — print double-sided and laminate">A4 big boxes</button><button class="lnk" id="bPrintA4">A4</button><button class="lnk" id="bPrintA5">A5</button><button class="lnk" id="bPrint2">2 × A5 on A4</button>
+    </div>
+  </div>
+</nav>
 <div class="helpbar" id="help">
-  <b>Fill in</b> to tick OK / FIX / N/A, pick from dropdowns and type notes. <b>Edit checklist</b> to rename anything (click the text),
+  <b>Fill in</b> to tick OK or FIX, pick from dropdowns and type notes. <b>Edit checklist</b> to rename anything (click the text),
   add items as a <b>Tick</b>, a <b>Dropdown</b> or a <b>Text</b> field, move them up/down or delete them. Changes save automatically in this browser —
   use <b>Export</b> to keep a backup file and <b>Import</b> to load it on another computer.
 </div>
@@ -249,7 +253,7 @@ var DEFAULT = {
   subtitle: "Pre-delivery / handover inspection — complete before every bike is handed to the customer",
   stamp: "QC\nSIGN-OFF",
   logo: null,
-  info: ["Sales order / Job #", "Date"],
+  info: ["Hubtiger job card #", "Date"],
   sections: [
     {title:"Inspection — one tick per part", items:[
       {t:"tick", l:"Bearings & play", h:"Headset, hubs, bottom bracket, pedals & pivots — no play, all spin smoothly"},
@@ -274,7 +278,7 @@ var DEFAULT = {
   result: ""
 };
 
-var S, edit = false;
+var S, edit = false, BLANK = /^#(a5|a4|2up|duplex)$/.test(location.hash);
 function uid(){ return "i" + Math.random().toString(36).slice(2,9); }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function withIds(d){
@@ -289,8 +293,32 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} 
 S = load();
 (function migrate(){
   var has = S.sections.some(function(sec){ return sec.id === "secNotify"; });
-  if(!has && !S.noNotify){ S.sections.push(NOTIFY_SECTION()); save(); }
+  if(!has && !S.noNotify){ S.sections.push(NOTIFY_SECTION()); }
+  S.info = S.info.map(function(l){ return l === "Sales order / Job #" ? "Hubtiger job card #" : l; });
+  Object.keys(S.answers).forEach(function(k){ if(S.answers[k] === "na") S.answers[k] = ""; });
+  save();
 })();
+
+/* 2. Remember names typed in "by" / sign-off boxes and offer them next time */
+var NAMES_KEY = "wolfis-names";
+function getNames(){ try{ return JSON.parse(localStorage.getItem(NAMES_KEY)) || []; }catch(e){ return []; } }
+function rememberName(v){
+  v = (v || "").trim(); if(!v || v.length > 40) return;
+  var n = getNames().filter(function(x){ return x.toLowerCase() !== v.toLowerCase(); });
+  n.unshift(v); n = n.slice(0, 30);
+  try{ localStorage.setItem(NAMES_KEY, JSON.stringify(n)); }catch(e){}
+  fillNameList();
+}
+function fillNameList(){
+  var dl = document.getElementById("namesList");
+  if(!dl){ dl = document.createElement("datalist"); dl.id = "namesList"; document.body.appendChild(dl); }
+  dl.innerHTML = ""; getNames().forEach(function(x){ var o = document.createElement("option"); o.value = x; dl.appendChild(o); });
+}
+function nameInput(inp){
+  inp.setAttribute("list", "namesList"); inp.setAttribute("autocomplete", "on");
+  inp.addEventListener("change", function(){ rememberName(inp.value); });
+}
+fillNameList();
 
 var content = document.getElementById("content");
 function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
@@ -333,7 +361,9 @@ function render(){
   S.info.forEach(function(lab, i){
     var f = el("div","f");
     var l = el("span","l"); editable(l, function(){return S.info[i];}, function(v){S.info[i]=v;});
-    var v = el("span","v"); var inp = el("input"); inp.value = S.answers["info"+i] || "";
+    var v = el("span","v"); var inp = el("input");
+    if(/date/i.test(lab) && !S.answers["info"+i] && !BLANK){ var d = new Date(); S.answers["info"+i] = ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear(); save(); }
+    inp.value = S.answers["info"+i] || "";
     inp.addEventListener("input", function(){ S.answers["info"+i] = inp.value; save(); });
     v.appendChild(inp); f.appendChild(l); f.appendChild(v);
     if(edit){ var x = mini("×", function(){ S.info.splice(i,1); commit(); }, "del"); x.style.marginLeft="4px"; f.appendChild(x); }
@@ -349,7 +379,7 @@ function render(){
     hd.appendChild(el("span","n", String(si+1)));
     var st = el("span","st"); editable(st, function(){return sec.title;}, function(v){sec.title=v;}); hd.appendChild(st);
     if(sec.items.some(function(it){return it.t==="tick";})){
-      var cols = el("span","cols"); ["OK","FIX","N/A"].forEach(function(c){ cols.appendChild(el("span",null,c)); }); hd.appendChild(cols);
+      var cols = el("span","cols"); ["OK","FIX"].forEach(function(c){ cols.appendChild(el("span",null,c)); }); hd.appendChild(cols);
     }
     if(edit){
       var sc = el("span","ed secctl");
@@ -365,7 +395,7 @@ function render(){
     if(edit){
       var add = el("div","ed addbar");
       add.appendChild(el("span",null,"Add to this section:"));
-      add.appendChild(mini("+ Tick (OK / FIX / N/A)", function(){ sec.items.push({id:uid(), t:"tick", l:"New check"}); commit(); }, "add"));
+      add.appendChild(mini("+ Tick (OK / FIX)", function(){ sec.items.push({id:uid(), t:"tick", l:"New check"}); commit(); }, "add"));
       add.appendChild(mini("+ Dropdown", function(){ sec.items.push({id:uid(), t:"select", l:"New choice", o:["Option 1","Option 2","N/A"]}); commit(); }, "add"));
       add.appendChild(mini("+ Text", function(){ sec.items.push({id:uid(), t:"text", l:"New text field"}); commit(); }, "add"));
       s.appendChild(add);
@@ -391,6 +421,7 @@ function render(){
     if(edit){ var x = mini("×", function(){ S.sign.splice(i,1); commit(); }, "del"); x.style.marginLeft="4px"; l.appendChild(x); }
     var inp = el("input"); inp.value = S.answers["sig"+i] || "";
     inp.addEventListener("input", function(){ S.answers["sig"+i] = inp.value; save(); });
+    if(!/time|date/i.test(lab)) nameInput(inp);
     c.appendChild(l); c.appendChild(inp); sig.appendChild(c);
   });
   ft.appendChild(sig);
@@ -428,7 +459,7 @@ function renderItem(sec, it, si, ii){
   var ctl = el("span","ctl");
   var ans = S.answers[it.id];
   if(it.t === "tick"){
-    ["ok","fix","na"].forEach(function(k){
+    ["ok","fix"].forEach(function(k){
       var b = el("button","bx " + k + (ans===k ? " on":""), ans===k ? MARK[k] : ""); b.type="button";
       b.title = k==="ok" ? "OK" : k==="fix" ? "Needs fixing" : "Not applicable";
       b.addEventListener("click", function(){ S.answers[it.id] = (ans===k) ? "" : k; commit(); });
@@ -458,6 +489,7 @@ function renderItem(sec, it, si, ii){
         var fd = el("span","fld"); fd.appendChild(document.createTextNode(fl));
         var inp = el("input"); inp.value = ans[fi] || "";
         inp.addEventListener("input", function(){ var a = (S.answers[it.id] && typeof S.answers[it.id]==="object") ? S.answers[it.id] : {}; a[fi] = inp.value; S.answers[it.id] = a; save(); });
+        if(/^by$/i.test(fl)) nameInput(inp);
         fd.appendChild(inp); ctl.appendChild(fd);
       });
     } else if((it.n||1) > 1){
@@ -477,7 +509,7 @@ function renderItem(sec, it, si, ii){
   if(edit){
     var er = el("div","ed edrow");
     var ts = el("select");
-    [["tick","Tick (OK / FIX / N/A)"],["select","Dropdown"],["text","Text"]].forEach(function(o){ var op = el("option",null,o[1]); op.value=o[0]; if(it.t===o[0]) op.selected=true; ts.appendChild(op); });
+    [["tick","Tick (OK / FIX)"],["select","Dropdown"],["text","Text"]].forEach(function(o){ var op = el("option",null,o[1]); op.value=o[0]; if(it.t===o[0]) op.selected=true; ts.appendChild(op); });
     ts.addEventListener("change", function(){
       it.t = ts.value; delete S.answers[it.id];
       if(it.t==="select" && !(it.o && it.o.length)) it.o = ["Option 1","Option 2","N/A"];
