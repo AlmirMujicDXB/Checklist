@@ -20,32 +20,22 @@ body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--k);backgro
      -webkit-print-color-adjust:exact;print-color-adjust:exact}
 
 /* ---------- Toolbar (screen only) ---------- */
-.toolbar{position:sticky;top:0;z-index:20;background:var(--k);color:#fff;border-bottom:4px solid var(--y);padding:10px 20px 12px;font-size:13px}
-.tb-top{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
-.toolbar a.home{color:#bbb;text-decoration:none;font-weight:600}
-.toolbar a.home:hover{color:var(--y);text-decoration:underline;text-underline-offset:3px}
-.toolbar .brand{font-weight:900;letter-spacing:.06em;color:var(--y);font-size:15px;text-transform:uppercase}
-.tb-groups{display:flex;flex-wrap:wrap;gap:6px 0}
-.grp{display:flex;align-items:baseline;flex-wrap:wrap;gap:0;padding-right:16px;margin-right:16px;border-right:1px solid #333}
-.grp:last-child{border-right:0;margin-right:0;padding-right:0}
-.gl{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#777;margin-right:10px}
-.lnk{font:inherit;font-size:13px;font-weight:600;background:none;border:0;padding:2px 0;margin:0;color:#e6e6e6;cursor:pointer;
-  text-decoration:none;border-bottom:2px solid transparent;line-height:1.4}
-.lnk + .lnk{margin-left:14px}
-.lnk:hover{color:var(--y);border-bottom-color:var(--y)}
-.lnk.on{color:var(--y);border-bottom-color:var(--y);font-weight:800}
-.lnk.strong{color:var(--y);font-weight:800}
-.lnk.warn:hover{color:#ff8a8a;border-bottom-color:#ff8a8a}
-.lnk.wa{color:#4ade80}
-.lnk.wa:hover{color:#25d366;border-bottom-color:#25d366}
+.toolbar{position:sticky;top:0;z-index:20;background:var(--k);color:#fff;border-bottom:4px solid var(--y);padding:10px 16px 12px}
+.tb-in{max-width:760px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.toolbar a.home{color:#bbb;text-decoration:none;font-weight:600;font-size:14px}
+.toolbar a.home:hover{color:var(--y)}
+.toolbar .brand{font-weight:900;letter-spacing:.06em;color:var(--y);font-size:16px;text-transform:uppercase;margin-right:auto}
+.tb-btns{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{font:inherit;font-size:15px;font-weight:800;min-height:46px;padding:0 16px;border-radius:12px;border:2px solid #444;background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tbtn:hover{border-color:var(--y);color:var(--y)}
+.tbtn.wa{background:#25d366;border-color:#25d366;color:#0b2e17}
+.tbtn.wa:hover{background:#1fbf5b;color:#0b2e17}
+.tbtn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media(max-width:620px){.tb-btns{width:100%;display:grid;grid-template-columns:1fr 1.3fr 1.3fr}.tbtn{justify-content:center;padding:0 8px;font-size:14px}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--k);color:var(--y);font-weight:700;font-size:14px;
   padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50;white-space:nowrap;border:1px solid #333}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media print{#toast{display:none}}
-.lnk:focus-visible{outline:2px solid var(--y);outline-offset:2px}
-.toolbar input[type=file]{display:none}
-.helpbar{max-width:900px;margin:12px auto 0;font-size:13px;color:#444;padding:0 16px;line-height:1.45}
-.helpbar b{color:var(--k)}
 
 /* ---------- Sheet (A5) ---------- */
 .stage{display:flex;justify-content:center;padding:18px 12px 60px}
@@ -142,6 +132,32 @@ body.edit [data-edit]:focus{outline:2px solid var(--y);background:var(--y-soft)}
 body.edit .it{flex-wrap:wrap}
 .secctl{gap:4px;margin-left:6px}
 
+/* ---------- Screen: simple phone-friendly sheet, tick boxes twice as big ---------- */
+@media screen{
+  body.screen .stage{padding:14px 10px 60px;height:auto!important}
+  body.screen .zoom{transform:none!important;width:100%;max-width:760px}
+  body.screen .sheet{width:100%;min-height:0;padding:16px 14px 18px;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+  body.screen .content{--bx:3.5em;font-size:15px}
+  body.screen .bx{height:2.9em;border-width:2px;border-radius:.45em;font-size:1.25em;width:calc(var(--bx) / 1.25)}
+  body.screen .sech .cols span{width:calc(var(--bx) / .68)}
+  body.screen .it{min-height:3.6em;gap:.7em}
+  body.screen .it .ctl{gap:.5em}
+  body.screen .foot .res{flex-wrap:wrap;gap:.8em 1.6em;padding:.7em .9em}
+  body.screen .foot .res .bx{width:2.6em;height:2.6em}
+  body.screen .it select{font-size:16px;padding:.45em .5em;min-height:44px}
+  body.screen .fld input,body.screen .info .f input,body.screen .foot .sig input,body.screen .it input.line,body.screen .it textarea{font-size:16px}
+  body.screen .fld input{width:5em;min-height:36px}
+  body.screen .hdr .ttl .t{font-size:1.6em}
+}
+@media screen and (max-width:560px){
+  body.screen .info{grid-template-columns:1fr}
+  body.screen .hdr .logo{min-width:30%}
+  body.screen .hdr .ttl .s{font-size:.85em}
+  body.screen .foot .sig{grid-template-columns:1fr}
+  body.screen .foot .sig .c{border-right:0;border-bottom:.2mm solid var(--line)}
+  body.screen .it .lb .hint.sub{font-size:.85em}
+}
+
 /* ---------- Print ---------- */
 .zoom{transform-origin:top center}
 body.a4 .sheet{width:210mm;min-height:297mm;padding:10mm 12mm}
@@ -184,7 +200,7 @@ body.measure #duplexArea{display:block;position:absolute;left:-10000px;top:0}
 #printArea{display:none}
 @media print{
   body{background:#fff}
-  .toolbar,.helpbar,.ed,.edrow,.addbar,.secctl{display:none!important}
+  .toolbar,.ed,.edrow,.addbar,.secctl{display:none!important}
   .it.condwait{display:flex}
   body.edit [data-edit]{outline:none!important;background:none!important}
   .stage{padding:0;display:block;height:auto!important}
@@ -209,36 +225,17 @@ body.measure #duplexArea{display:block;position:absolute;left:-10000px;top:0}
 }
 </style>
 </head>
-<body>
+<body class="screen">
 
-<nav class="toolbar">
-  <div class="tb-top">
-    <a class="home" href="../">← Checklists</a>
-    <span class="brand">Wolfi's · Final Check</span>
+<nav class="toolbar"><div class="tb-in">
+  <a class="home" href="../">← Checklists</a>
+  <span class="brand">Wolfi's · Final Check</span>
+  <div class="tb-btns">
+    <button class="tbtn" id="bReset" type="button" title="Clear all ticks and answers for the next bike">↺ Reset</button>
+    <button class="tbtn wa" id="bWaPhoto" type="button">📷 WhatsApp photo</button>
+    <button class="tbtn wa" id="bWaText" type="button">💬 WhatsApp text</button>
   </div>
-  <div class="tb-groups">
-    <div class="grp"><span class="gl">Mode</span>
-      <button class="lnk on" id="mFill">Fill in</button><button class="lnk" id="mEdit">Edit checklist</button>
-    </div>
-    <div class="grp"><span class="gl">Checklist</span>
-      <button class="lnk" id="bAddSec">Add section</button><button class="lnk" id="bClear">Clear answers</button><button class="lnk warn" id="bReset" title="Go back to the original Wolfi's checklist">Reset</button>
-    </div>
-    <div class="grp"><span class="gl">File</span>
-      <label class="lnk" title="Upload your logo for the header">Logo<input type="file" id="fLogo" accept="image/*"></label><button class="lnk" id="bExport">Export</button><label class="lnk">Import<input type="file" id="fImport" accept=".json,application/json"></label>
-    </div>
-    <div class="grp"><span class="gl">Share</span>
-      <button class="lnk" id="bSavePhoto" title="Save the filled-in checklist as a picture">Save photo</button><button class="lnk wa" id="bWaText">WhatsApp text</button><button class="lnk wa" id="bWaPhoto">WhatsApp photo</button>
-    </div>
-    <div class="grp"><span class="gl">Print</span>
-      <button class="lnk strong" id="bPrintDuplex" title="2 pages, big tick boxes — print double-sided and laminate">A4 big boxes</button><button class="lnk" id="bPrintA4">A4</button><button class="lnk" id="bPrintA5">A5</button><button class="lnk" id="bPrint2">2 × A5 on A4</button>
-    </div>
-  </div>
-</nav>
-<div class="helpbar" id="help">
-  <b>Fill in</b> to tick OK or FIX, pick from dropdowns and type notes. <b>Edit checklist</b> to rename anything (click the text),
-  add items as a <b>Tick</b>, a <b>Dropdown</b> or a <b>Text</b> field, move them up/down or delete them. Changes save automatically in this browser —
-  use <b>Export</b> to keep a backup file and <b>Import</b> to load it on another computer.
-</div>
+</div></nav>
 
 <div class="stage" id="stage"><div class="zoom" id="zoom"><div class="sheet" id="sheet"><div class="content" id="content"></div></div></div></div>
 <div id="printArea"></div>
@@ -589,6 +586,7 @@ function renderItem(sec, it, si, ii){
 
 /* Shrink/grow the text so the whole checklist always fits one A5 page */
 function fit(){
+  if(document.body.classList.contains("screen")){ content.style.removeProperty("--fs"); scaleView(); return; }
   if(edit){ content.style.setProperty("--fs","8.5pt"); scaleView(); return; }
   var sheet = document.getElementById("sheet");
   var a4 = document.body.classList.contains("a4");
@@ -606,6 +604,7 @@ function fit(){
   scaleView();
 }
 function scaleView(){
+  if(document.body.classList.contains("screen")){ document.getElementById("zoom").style.transform = ""; document.getElementById("stage").style.height = ""; return; }
   var sheet = document.getElementById("sheet"), z = document.getElementById("zoom"), st = document.getElementById("stage");
   var w = sheet.offsetWidth, sc = Math.min(edit ? 1.25 : 1.55, (window.innerWidth - 24) / w);
   z.style.transform = "scale(" + sc + ")";
@@ -703,13 +702,6 @@ function setLayout(two){
     for(var i=0;i<2;i++){ var c = src.cloneNode(true); c.removeAttribute("id"); pa.appendChild(c); }
     var cut = el("div","cut"); cut.appendChild(el("span",null,"✂")); pa.appendChild(cut);
   }
-}
-function doPrint(two){
-  var wasEdit = edit; if(edit){ edit = false; setMode(); }
-  document.body.classList.toggle("a4", two === "a4"); fit(); setLayout(two);
-  if(two === "duplex"){ /* tell the user to print on both sides */ }
-  setTimeout(function(){ window.print(); }, 50);
-  if(wasEdit){ /* stay in fill mode after printing so the sheet looks right */ }
 }
 window.addEventListener("afterprint", function(){ setLayout(false); fit(); });
 
@@ -888,45 +880,19 @@ function shareWhatsAppPhoto(){
   download(f);
   toast("Photo saved — open WhatsApp and attach it");
 }
-document.getElementById("bSavePhoto").onclick = savePhoto;
 document.getElementById("bWaText").onclick = shareWhatsAppText;
 document.getElementById("bWaPhoto").onclick = shareWhatsAppPhoto;
 
 /* ---------- toolbar ---------- */
-function setMode(){
-  document.getElementById("mFill").classList.toggle("on", !edit);
-  document.getElementById("mEdit").classList.toggle("on", edit);
-  render();
-}
-document.getElementById("mFill").onclick = function(){ edit = false; setMode(); };
-document.getElementById("mEdit").onclick = function(){ edit = true; setMode(); };
-document.getElementById("bAddSec").onclick = function(){
-  edit = true; S.sections.push({id:uid(), title:"New section", items:[{id:uid(), t:"tick", l:"New check"}]}); save(); setMode();
-  window.scrollTo(0, document.body.scrollHeight);
+document.getElementById("bReset").onclick = function(){
+  if(confirm("Reset? This clears all ticks and answers so you can check the next bike.")){ S.answers = {}; S.result = ""; commit(); window.scrollTo(0,0); }
 };
-document.getElementById("bClear").onclick = function(){ if(confirm("Clear all ticks, choices and text?")){ S.answers = {}; S.result = ""; commit(); } };
-document.getElementById("bReset").onclick = function(){ if(confirm("Reset to the original Wolfi's Final Check? Your edits will be lost.")){ S = withIds(clone(DEFAULT)); commit(); } };
-document.getElementById("bPrintDuplex").onclick = function(){ doPrint("duplex"); };
-document.getElementById("bPrintA4").onclick = function(){ doPrint("a4"); };
-document.getElementById("bPrintA5").onclick = function(){ doPrint(false); };
-document.getElementById("bPrint2").onclick = function(){ doPrint(true); };
-document.getElementById("bExport").onclick = function(){
-  var blob = new Blob([JSON.stringify(S, null, 2)], {type:"application/json"});
-  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wolfis-final-check.json";
-  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
-};
-document.getElementById("fImport").onchange = function(e){
-  var f = e.target.files[0]; if(!f) return; var r = new FileReader();
-  r.onload = function(){ try{ var d = JSON.parse(r.result); if(!d.sections) throw 0; S = withIds(d); commit(); }catch(err){ alert("That file isn't a Final Check export."); } };
-  r.readAsText(f); e.target.value = "";
-};
-document.getElementById("fLogo").onchange = function(e){
-  var f = e.target.files[0]; if(!f) return; var r = new FileReader();
-  r.onload = function(){ S.logo = r.result; commit(); }; r.readAsDataURL(f); e.target.value = "";
-};
-document.getElementById("fLogo").parentNode.addEventListener("contextmenu", function(ev){ if(S.logo){ ev.preventDefault(); if(confirm("Remove logo and use the text wordmark?")){ S.logo = null; commit(); } } });
+/* printing from the browser still gives the A5 sheet */
+window.addEventListener("beforeprint", function(){ if(!document.body.classList.contains("duplex") && !document.body.classList.contains("twoup")){ document.body.classList.remove("screen"); fit(); } });
+window.addEventListener("afterprint", function(){ document.body.classList.add("screen"); fit(); });
 
 /* #a5 or #2up in the URL = blank print layout (used to make the PDFs) */
+if(BLANK){ document.body.classList.remove("screen"); }
 if(location.hash === "#duplex"){
   S = withIds(clone(DEFAULT)); render(); setLayout("duplex");
 } else if(location.hash === "#a5" || location.hash === "#2up" || location.hash === "#a4"){

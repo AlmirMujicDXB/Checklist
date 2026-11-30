@@ -12,7 +12,7 @@ body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--k);backgro
 
 header{background:var(--k);border-bottom:6px solid var(--y)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;gap:20px;padding:26px 0 30px;flex-wrap:wrap}
+.top{display:flex;align-items:center;gap:20px;padding:26px 20px 30px;flex-wrap:wrap}
 .logo{background:var(--y);color:var(--k);border-radius:8px;padding:12px 18px;text-align:center;line-height:1}
 .logo b{display:block;font-weight:900;font-style:italic;font-size:30px;letter-spacing:-.01em}
 .logo small{display:block;font-weight:800;font-size:11px;letter-spacing:.32em;margin-top:5px}
@@ -42,7 +42,15 @@ a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22
 .card.soon .plus{font-size:44px;font-weight:300;line-height:1;color:#aaa}
 .card.soon b{display:block;margin-top:8px;color:#555;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
 
-footer{color:var(--g);font-size:12px;text-align:center;padding:18px 0 26px}
+footer{color:var(--g);font-size:12px;text-align:center;padding:18px 16px 26px}
+@media(max-width:600px){
+  .wrap{padding:0 14px}.top{padding:20px 14px 22px;gap:14px}
+  .logo{padding:9px 14px}.logo b{font-size:24px}
+  main{padding:20px 0 36px}.grid{grid-template-columns:1fr;gap:14px}
+  .card .band{padding:14px 16px}.card .body{padding:14px 16px 4px}.card .acts{padding:14px 16px 16px}
+  .btn{min-height:46px;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .card.soon{min-height:120px}
+}
 footer b{color:var(--k)}
 </style>
 </head>
@@ -53,7 +61,7 @@ footer b{color:var(--k)}
     <div class="logo"><b>WOLFI'S</b><small>BIKE SHOP</small></div>
     <div>
       <h1>Checklists</h1>
-      <div class="sub">Workshop checklists — open one to fill in, edit or print.</div>
+      <div class="sub">Workshop checklists — open one to fill in and send on WhatsApp.</div>
     </div>
   </div>
 </header>
@@ -86,6 +94,13 @@ var CHECKLISTS = [
     text:  "Daily team check — workstation clean, tools complete, own checklist done. Send the report on WhatsApp.",
     tags:  ["Workshop", "Daily", "Phone"],
     open:  "daily-inspection/",
+    pdf:   ""
+  },
+  {
+    title: "DXQ Workshop Facility",
+    text:  "Opening and closing checks for the DXQ workshop — power, equipment, counter, workstation and bikes. Send as a WhatsApp photo or text.",
+    tags:  ["Facility", "Opening", "Closing", "Phone"],
+    open:  "dxq-facility/",
     pdf:   ""
   }
   // ,{

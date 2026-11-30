@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DXQ Workshop Facility Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: workshop signage, bold and quick to read on a phone
+   IDEA: yellow-on-black shop signage, one theme for both shifts
+   PICTURE: the home cards and the checklist itself
+   COLOUR and TYPE: white ground, black text, small touches of signal yellow #ffd200; Barlow Condensed + Barlow
+   LAYOUT: home screen with two big cards, then one calm column per checklist */
+:root{color-scheme:light;--bg:#fff;--soft:#f6f6f4;--card:#fff;--ink:#111;--mute:#666;--line:#e3e3e0;--acc:#ffd200;--on-acc:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+.top{position:sticky;top:0;z-index:5;background:#111;color:#fff;padding:10px 16px;border-bottom:4px solid var(--acc)}
+.top .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:800 20px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;margin-right:auto;color:var(--acc)}
+.sitehome{color:#bbb;text-decoration:none;font-weight:600;font-size:14px}.sitehome:hover{color:var(--acc)}
+.back{min-height:44px;border:1px solid #555;border-radius:10px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;padding:0 12px;cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-top:16px}
+.seg button{min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 17px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#111;color:var(--acc)}
+.home h1{font-size:clamp(40px,10vw,56px)}
+.cards{display:grid;gap:14px;margin-top:8px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-align:left;width:100%;border-radius:18px;padding:22px 20px;cursor:pointer;font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 2px 10px #0000000d}
+.card b{font:800 34px/1.05 'Barlow Condensed',sans-serif}
+.card .st{grid-column:1;font-size:15px;color:var(--mute)}
+.card .n{grid-row:1/3;grid-column:2;font:800 44px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.card .bar{grid-column:1/-1;margin-top:10px}
+.card:hover{border-color:#111}
+.hidden{display:none!important}
+h1{font:800 clamp(34px,8vw,48px)/1.05 'Barlow Condensed',sans-serif;margin:24px 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+label.f{display:block;font-weight:600;font-size:14px;color:var(--mute);margin-bottom:4px}
+input[type=text],textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #111;outline-offset:2px}
+.count{text-align:right;font:800 40px/1 'Barlow Condensed',sans-serif;color:var(--ink);white-space:nowrap}
+.count small{font-size:20px;color:var(--mute)}
+.bar{grid-column:1/-1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+h2{font:800 22px/1.1 'Barlow Condensed',sans-serif;margin:28px 0 10px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.item{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 16px;border-top:1px solid var(--line);cursor:pointer;align-items:start}
+.item:first-child{border-top:0}
+.item input{appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--mute);border-radius:8px;display:grid;place-content:center;cursor:pointer;background:var(--bg)}
+.item input:checked{background:var(--acc);border-color:#111}
+.item input:checked::after{content:"";width:12px;height:7px;border:3px solid var(--on-acc);border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.item b{display:block;font-weight:600;font-size:17px}
+.item span{color:var(--mute);font-size:15px}
+.item.done b{text-decoration:line-through;text-decoration-color:#111}
+.item.done{background:#fffbe0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;text-align:center;padding:0 12px}
+.btn.wa{background:#111;border-color:#111;color:#fff;grid-column:1/-1}
+dialog .btn.wa{grid-column:auto}
+.btn.wa.tx{background:var(--acc);color:#111;border-color:var(--acc)}
+#shot{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;margin-top:12px;-webkit-touch-callout:default}
+#photoDlg{max-width:440px;width:calc(100% - 24px);max-height:92vh;overflow:auto}
+#photoDlg ol{padding-left:20px;margin:8px 0 0;font-size:15px}
+.btn.go{grid-column:1/-1;background:transparent;border:2px solid #111;color:var(--ink)}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:20px;max-width:340px}
+dialog::backdrop{background:#0008}
+dialog .row{display:flex;gap:10px;margin-top:16px}dialog .row .btn{flex:1}
+@media(prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="sitehome" id="sitehome" href="../">← Checklists</a>
+  <div class="brand">WOLFI'S · DXQ FACILITY</div>
+  <button class="back hidden" id="back" type="button">← All checklists</button>
+</div></header>
+
+<section class="wrap home" id="home">
+  <h1>DXQ Workshop Facility Checklist</h1>
+  <p class="sub" id="homeDate"></p>
+  <div class="cards">
+    <button class="card y" type="button" data-go="opening"><b>☀ Opening</b><span class="st" id="st-opening"></span><span class="n" id="n-opening"></span><span class="bar"><i id="b-opening"></i></span></button>
+    <button class="card k" type="button" data-go="closing"><b>☾ Closing</b><span class="st" id="st-closing"></span><span class="n" id="n-closing"></span><span class="bar"><i id="b-closing"></i></span></button>
+  </div>
+</section>
+
+<main class="wrap hidden" id="view">
+  <div class="seg" role="group" aria-label="Choose checklist">
+    <button id="tab-opening" type="button" aria-pressed="true">☀ Opening</button>
+    <button id="tab-closing" type="button" aria-pressed="false">☾ Closing</button>
+  </div>
+  <h1 id="title">Opening checklist</h1>
+  <p class="sub" id="date"></p>
+
+  <div class="meta">
+    <div><label class="f" for="who">In charge</label><input id="who" type="text" placeholder="Name" autocomplete="name"></div>
+    <div class="count" aria-live="polite"><span id="done">0</span><small>/<span id="total">0</span></small></div>
+    <div class="bar"><i id="fill"></i></div>
+  </div>
+
+  <div id="sections"></div>
+
+  <h2>Notes / issues</h2>
+  <textarea id="notes" placeholder="Anything to report?"></textarea>
+
+  <div class="actions">
+    <button class="btn wa" id="photo" type="button">📷 Send to WhatsApp as photo</button>
+    <a class="btn wa tx" id="wa" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">💬 Send to WhatsApp as text</a>
+    <button class="btn" id="copy" type="button">Copy text</button>
+    <button class="btn" id="reset" type="button">Clear list</button>
+    <button class="btn go" id="go" type="button"></button>
+  </div>
+  <p class="hint">Send or paste this checklist into the DXQ Workshop WhatsApp group.</p>
+</main>
+
+<dialog id="dlg"><p style="margin:0">Clear all ticks, name and notes on this checklist?</p>
+  <div class="row"><button class="btn" id="no" type="button">Cancel</button><button class="btn" id="yes" type="button">Clear</button></div></dialog>
+<dialog id="photoDlg"><b>Checklist photo</b>
+  <ol id="photoSteps"><li>Press and hold the photo → <b>Save image</b> (or Share).</li><li>Tap <b>Open WhatsApp</b> and attach it in the DXQ Workshop group.</li></ol>
+  <img id="shot" alt="Checklist photo">
+  <div class="row"><button class="btn" id="photoClose" type="button">Close</button><a class="btn wa" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">Open WhatsApp</a></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const LISTS={
+ opening:{title:"Opening checklist",icon:"☀️",sections:[
+  ["Building & power",[
+   ["Facility check","Lights, AC, sockets and water working. No leaks or damage. Report faults to Tamer or store manager."],
+   ["Workshop equipment ON","Compressor, Muc-Off and Silca Wax: switch ON only if needed today. Compressor: all 4 motors running."],
+   ["Lights & AC ON","Switches at the back door and behind the counter computer."]]],
+  ["Counter & workshop",[
+   ["Check-in counter","Computer and tablet ON. Drawer tidy. Bike tags organised. Enough top tube protectors."],
+   ["Workstation","Clean, nothing left on top. Tools organised and stored in drawers."]]],
+  ["Bikes",[
+   ["Senior mechanic check","Final check done on every completed bike."],
+   ["Completed bikes","Completion time recorded. Customer told the bike is ready."],
+   ["Bicycle workshop storage","All bikes stored safely and tagged."]]]]},
+ closing:{title:"Closing checklist",icon:"🌙",sections:[
+  ["Building & power",[
+   ["Facility check","Taps closed, no leaks. No damage. Back door locked. Report faults to Tamer or store manager."],
+   ["Workshop equipment OFF","Compressor, Muc-Off and Silca Wax OFF and unplugged, extensions too. No exceptions."],
+   ["Lights & AC OFF","Switches at the back door and behind the counter computer."],
+   ["Power tools OFF","Drills, grinders, cutters and all other power tools unplugged and stored in drawers or their proper place."]]],
+  ["Counter & workshop",[
+   ["Check-in counter","Computer and tablet OFF. Drawer tidy. Bike tags organised. Enough top tube protectors for tomorrow."],
+   ["Workstation","Clean, nothing left on top. Tools organised and stored in drawers. Garbage and cardboard out."]]],
+  ["Bikes",[
+   ["Senior mechanic check","Final check done on every completed bike."],
+   ["Completed bikes","Completion time recorded. Customer told the bike is ready."],
+   ["Bicycle workshop storage","All bikes stored safely and tagged."]]]]}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date();const dayKey=today.toISOString().slice(0,10);
+const dateText=today.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("date").textContent=dateText;
+let mode="opening";
+const blank=()=>({checks:{},who:"",notes:""});
+const store={};
+function load(m){try{const r=JSON.parse(localStorage.getItem("dxq-"+m)||"null");if(r&&r.day===dayKey)return r.data}catch(e){}return blank()}
+function save(){try{localStorage.setItem("dxq-"+mode,JSON.stringify({day:dayKey,data:store[mode]}))}catch(e){}}
+store.opening=load("opening");store.closing=load("closing");
+try{const w=localStorage.getItem("dxq-who");if(w){if(!store.opening.who)store.opening.who=w;if(!store.closing.who)store.closing.who=w}}catch(e){}
+
+function render(){
+ const L=LISTS[mode],S=store[mode];
+ $("tab-opening").setAttribute("aria-pressed",mode==="opening");
+ $("tab-closing").setAttribute("aria-pressed",mode==="closing");
+ $("title").textContent=L.title;document.title="DXQ Facility – "+L.title;
+ $("sections").innerHTML=L.sections.map((sec,si)=>`<h2>${esc(sec[0])}</h2><div class="list">`+
+  sec[1].map((it,ii)=>{const id=`${mode}-${si}-${ii}`,on=!!S.checks[id];
+   return `<label class="item${on?" done":""}" for="${id}"><input type="checkbox" id="${id}" data-k="${id}"${on?" checked":""}><div><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div></label>`}).join("")+`</div>`).join("");
+ $("who").value=S.who;$("notes").value=S.notes;
+ $("go").textContent=mode==="opening"?"Go to Closing checklist →":"← Go to Opening checklist";
+ update();
+}
+function update(){
+ const L=LISTS[mode],S=store[mode];
+ const total=L.sections.reduce((n,s)=>n+s[1].length,0);
+ const done=Object.values(S.checks).filter(Boolean).length;
+ $("done").textContent=done;$("total").textContent=total;
+ $("fill").style.width=(total?done/total*100:0)+"%";
+ $("wa").href="https://api.whatsapp.com/send?text="+encodeURIComponent(text());
+}
+function text(){
+ const L=LISTS[mode],S=store[mode];let done=0,total=0;
+ const lines=[`${L.icon} *DXQ WORKSHOP FACILITY – ${L.title.toUpperCase()}*`,dateText,`In charge: ${S.who||"—"}`,""];
+ L.sections.forEach((sec,si)=>{lines.push(`*${sec[0]}*`);sec[1].forEach((it,ii)=>{const on=!!S.checks[`${mode}-${si}-${ii}`];total++;if(on)done++;lines.push(`${on?"✅":"⬜"} ${it[0]}`)});lines.push("")});
+ lines.splice(3,0,`Done: ${done}/${total}`);
+ if(S.notes.trim())lines.push("Notes / issues:",S.notes.trim());
+ return lines.join("\n").trim();
+}
+function wrap(ctx,s,max){const w=s.split(" "),out=[];let line="";for(const x of w){const t=line?line+" "+x:x;if(ctx.measureText(t).width>max&&line){out.push(line);line=x}else line=t}if(line)out.push(line);return out}
+function drawPhoto(){
+ const L=LISTS[mode],S=store[mode],open=mode==="opening";
+ const W=1080,P=64,IW=W-P*2-80,c=document.createElement("canvas"),ctx=c.getContext("2d");
+ const F="Barlow, system-ui, sans-serif",FC="'Barlow Condensed', Barlow, sans-serif";
+ // measure height first
+ const rows=[];let h=360;
+ L.sections.forEach((sec,si)=>{rows.push({t:"h",s:sec[0]});h+=80;sec[1].forEach((it,ii)=>{ctx.font=`400 30px ${F}`;const d=wrap(ctx,it[1],IW);rows.push({t:"i",n:it[0],d,on:!!S.checks[`${mode}-${si}-${ii}`]});h+=62+d.length*40+26})});
+ let notes=[];if(S.notes.trim()){ctx.font=`400 30px ${F}`;S.notes.trim().split("\n").forEach(l=>notes.push(...(l?wrap(ctx,l,W-P*2-40):[""])));h+=110+notes.length*40}
+ h+=90;c.width=W;c.height=h;
+ const acc="#ffd200",bg="#ffffff",ink="#111111",mute="#666666";
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,h);
+ ctx.fillStyle="#111";ctx.fillRect(0,0,W,300);ctx.fillStyle=acc;ctx.fillRect(0,300,W,10);
+ ctx.fillStyle="#fff";
+ ctx.fillStyle=acc;ctx.font=`800 30px ${FC}`;ctx.fillText("WOLFI'S · DXQ WORKSHOP FACILITY",P,80);ctx.fillStyle="#fff";
+ ctx.font=`800 76px ${FC}`;ctx.fillText(`${open?"☀":"☾"} ${L.title}`,P,165);
+ ctx.font=`500 30px ${F}`;ctx.fillText(dateText,P,215);ctx.fillText("In charge: "+(S.who||"—"),P,260);
+ const total=rows.filter(r=>r.t==="i").length,done=rows.filter(r=>r.on).length;
+ ctx.textAlign="right";ctx.font=`800 96px ${FC}`;ctx.fillText(`${done}/${total}`,W-P,190);ctx.textAlign="left";
+ let y=360;
+ for(const r of rows){
+  if(r.t==="h"){ctx.fillStyle=ink;ctx.font=`800 40px ${FC}`;ctx.fillText(r.s,P,y+10);y+=80;continue}
+  ctx.lineWidth=4;ctx.strokeStyle=r.on?"#111":mute;ctx.fillStyle=r.on?acc:"#fff";
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(P,y-34,48,48,10):ctx.rect(P,y-34,48,48);ctx.fill();ctx.stroke();
+  if(r.on){ctx.strokeStyle="#111";ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(P+11,y-11);ctx.lineTo(P+21,y+1);ctx.lineTo(P+38,y-22);ctx.stroke()}
+  ctx.fillStyle=ink;ctx.font=`600 36px ${F}`;ctx.fillText(r.n,P+80,y);
+  ctx.fillStyle=mute;ctx.font=`400 30px ${F}`;r.d.forEach((l,i)=>ctx.fillText(l,P+80,y+46+i*40));
+  y+=62+r.d.length*40+26;
+ }
+ if(notes.length){ctx.fillStyle=ink;ctx.font=`800 40px ${FC}`;ctx.fillText("Notes / issues",P,y+20);ctx.fillStyle=ink;ctx.font=`400 30px ${F}`;notes.forEach((l,i)=>ctx.fillText(l,P,y+80+i*40));y+=110+notes.length*40}
+ ctx.fillStyle=mute;ctx.font=`500 24px ${F}`;ctx.fillText(`Sent ${new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}`,P,h-40);
+ return c;
+}
+async function sendPhoto(){
+ try{await document.fonts.ready}catch(e){}
+ const c=drawPhoto();const url=c.toDataURL("image/png");
+ try{const blob=await new Promise(r=>c.toBlob(r,"image/png"));const file=new File([blob],`DXQ-${mode}-${dayKey}.png`,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:LISTS[mode].title});return}}catch(e){if(e&&e.name==="AbortError")return}
+ $("shot").src=url;const d=$("photoDlg");if(d.showModal)d.showModal();
+}
+function homeStats(){for(const m of ["opening","closing"]){const total=LISTS[m].sections.reduce((n,x)=>n+x[1].length,0),done=Object.values(store[m].checks).filter(Boolean).length;
+ $("n-"+m).textContent=done+"/"+total;$("b-"+m).style.width=(done/total*100)+"%";
+ $("st-"+m).textContent=done===total?"All done today"+(store[m].who?" · "+store[m].who:""):done?"In progress"+(store[m].who?" · "+store[m].who:""):"Not started"}}
+function setMode(m){const home=!LISTS[m];
+ $("home").classList.toggle("hidden",!home);$("sitehome").classList.toggle("hidden",!home);$("view").classList.toggle("hidden",home);$("back").classList.toggle("hidden",home);
+ const h=home?"home":m;if(location.hash!=="#"+h){try{history.replaceState(null,"","#"+h)}catch(e){location.hash=h}}
+ if(home){document.title="DXQ Workshop Facility Checklist";homeStats()}else{mode=m;render()}
+ window.scrollTo(0,0)}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+
+$("sections").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;store[mode].checks[k]=e.target.checked;e.target.closest(".item").classList.toggle("done",e.target.checked);save();update()});
+$("who").addEventListener("input",e=>{store[mode].who=e.target.value;try{localStorage.setItem("dxq-who",e.target.value)}catch(x){}save();update()});
+$("notes").addEventListener("input",e=>{store[mode].notes=e.target.value;save();update()});
+$("tab-opening").addEventListener("click",()=>setMode("opening"));
+$("tab-closing").addEventListener("click",()=>setMode("closing"));
+$("go").addEventListener("click",()=>setMode(mode==="opening"?"closing":"opening"));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text());toast("Copied – paste it in WhatsApp")}catch(e){toast("Copy blocked – use the WhatsApp button")}});
+$("reset").addEventListener("click",()=>{const d=$("dlg");if(d.showModal)d.showModal()});
+$("photo").addEventListener("click",sendPhoto);
+$("photoClose").addEventListener("click",()=>$("photoDlg").close());
+$("no").addEventListener("click",()=>$("dlg").close());
+$("yes").addEventListener("click",()=>{store[mode]=blank();save();render();$("dlg").close();toast("Checklist cleared")});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);const cur=$("view").classList.contains("hidden")?"home":mode;if(h!==cur)setMode(h)});
+$("back").addEventListener("click",()=>setMode("home"));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.go)));
+$("homeDate").textContent=dateText;
+setMode(location.hash.slice(1)||"home");
+}
+</script>
+</body>
+</html>

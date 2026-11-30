@@ -6,6 +6,7 @@ Live site: https://almirmujicdxb.github.io/Checklist/
 |---|---|
 | `index.html` | **Checklists** home page — one card per checklist. |
 | `final-check/` | **Final Check** — pre-delivery / handover inspection. |
+| `dxq-facility/` | **DXQ Workshop Facility** — opening and closing checklists, sent on WhatsApp as a photo or text. |
 | `daily-inspection/` | **Daily Inspection** — daily team check (workstation, tools, own checklist), sent on WhatsApp. |
 | `final-check/Wolfis-Final-Check-A4-2-sided.pdf` | Print on A4 at 100% / "Actual size", **double-sided, flip on long edge**, then laminate and use with a whiteboard marker. |
 
@@ -17,8 +18,8 @@ Live site: https://almirmujicdxb.github.io/Checklist/
 
 ## Using the Final Check (HTML)
 
-- **Fill in** – tick OK or FIX, pick from dropdowns, type notes. Picking an answer in 9.1 fills in the time automatically; the "message sent" line only appears if the call failed.
-- **Edit checklist** – click any text to rename it; add items as a **Tick**, **Dropdown** or **Text** field; move or delete items and sections; set "Show only if" rules.
-- **Share** – *Save photo* saves a picture of the filled-in checklist (on iPhone choose "Save Image" to put it in Photos); *WhatsApp text* opens WhatsApp with a written summary; *WhatsApp photo* opens the phone's share menu — pick WhatsApp.
-- **Print** – *A4 big boxes* (2-sided laminate layout), *A4*, *A5*, or *2 × A5 on A4*.
-- Changes save in the browser you're using. Use **Export** / **Import** to back up or move your version, and **Reset** to go back to the original.
+- Tick **OK** or **FIX** (big tick boxes), pick from dropdowns, type notes. Picking an answer in 9.1 fills in the time automatically; the "message sent" line only appears if the call failed.
+- **WhatsApp photo** opens the phone's share menu with a picture of the filled-in checklist — pick WhatsApp. **WhatsApp text** opens WhatsApp with a written summary.
+- **Reset** clears all ticks and answers for the next bike.
+- For printing, use the A4 2-sided PDF from the home page.
+- Answers save in the browser you're using until you press Reset.
