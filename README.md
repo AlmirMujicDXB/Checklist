@@ -8,6 +8,7 @@ Live site: https://almirmujicdxb.github.io/Checklist/
 | `final-check/` | **Final Check** — pre-delivery / handover inspection. |
 | `dxq-facility/` | **DXQ Workshop Facility** — opening and closing checklists, sent on WhatsApp as a photo or text. |
 | `weekly-inspection/` | **Weekly Inspection** — weekly team check (workstation, tools, own checklist) with photos for each mechanic under each check; photos go into the WhatsApp photo and text reports. Starts fresh every Monday. |
+| `team-checklists/` | **Workshop Team Checklists** — daily / weekly / monthly / quarterly tasks for each team member, with tick boxes and a workload report. Task edits save in the browser used. |
 | `daily-inspection/` | Old link — forwards to Weekly Inspection. |
 | `final-check/Wolfis-Final-Check-A4-2-sided.pdf` | Print on A4 at 100% / "Actual size", **double-sided, flip on long edge**, then laminate and use with a whiteboard marker. |
 
