@@ -9,12 +9,13 @@ Live site: https://almirmujicdxb.github.io/Checklist/
 | `dxq-facility/` | **DXQ Workshop Facility** — opening and closing checklists, sent on WhatsApp as a photo or text. |
 | `weekly-inspection/` | **Weekly Inspection** — weekly team check (workstation, tools, own checklist) with photos for each mechanic under each check; photos go into the WhatsApp photo and text reports. Starts fresh every Monday. |
 | `team-checklists/` | **Workshop Team Checklists** — daily / weekly / monthly / quarterly tasks for each team member, with tick boxes and a workload report. Task edits save in the browser used. |
+| `training-calendar/` | **Workshop Training** — month-by-month training calendar (any month/year): topic + trainer per day, several topics per day, Completed / Video ticks, comments with links, calendar reminders, WhatsApp text/photo, Excel export. Own password (see `data-hash` in the page). |
 | `daily-inspection/` | Old link — forwards to Weekly Inspection. |
 | `final-check/Wolfis-Final-Check-A4-2-sided.pdf` | Print on A4 at 100% / "Actual size", **double-sided, flip on long edge**, then laminate and use with a whiteboard marker. |
 
 ## Password
 
-All checklists ask for the workshop password once per phone (`gate.js`). To change it, put the SHA-256 of the new password in `HASH` in `gate.js`. This keeps casual visitors out; it is not real security.
+All checklists ask for the workshop password once per phone (`gate.js`). To change it, put the SHA-256 of the new password in `HASH` in `gate.js`. A page can have its own password with `<script src="../gate.js" data-hash="SHA-256 of password">` (the Training Calendar does this). This keeps casual visitors out; it is not real security.
 
 ## Adding a new checklist
 
