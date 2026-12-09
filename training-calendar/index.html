@@ -73,6 +73,8 @@ h1{margin:16px 0 2px;font-size:clamp(26px,7vw,34px);letter-spacing:-.01em;text-t
 .addtopic:hover{border-color:#111}
 .ses{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:grid;gap:8px}
 .day.wknd .ses{border-top-color:#eedb8c}
+.ses .by{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+.ses .del{justify-self:end;border:0;background:none;color:#c62828;font-weight:700;font-size:14px;min-height:40px;padding:0 4px}
 .ses .topic{width:100%;font-size:17px;font-weight:700;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px}
 .row2 input{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
@@ -86,7 +88,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
 .tk.video:has(input:checked){background:var(--vid);color:#fff}
 .tk:has(input:checked) .bx{border-color:#fff;color:#111;background:#fff}
 .tk:has(input:focus-visible){border-color:#111}
-.note{width:100%;min-height:46px;resize:vertical;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;line-height:1.4}
+.note{width:100%;min-height:44px;resize:vertical;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;line-height:1.4}
 .links{display:flex;flex-wrap:wrap;gap:6px}
 .links a{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--brand);color:var(--accent);text-decoration:none;font-size:13px;font-weight:700;padding:7px 10px;border-radius:999px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .acts{display:grid;grid-template-columns:1fr 1fr 48px;gap:8px}
@@ -110,7 +112,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
 .foot{color:var(--muted);font-size:12px;text-align:center;margin:16px 0 0}
 :focus-visible{outline:3px solid #111;outline-offset:2px}
 @media(max-width:480px){.brandline>span{display:none}.row2{grid-template-columns:minmax(0,1fr) 104px}}
-@media(min-width:760px){.ses{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ses .topic,.ses .note,.ses .links{grid-column:1/-1}.ses .row2{grid-column:1}.ses .ticks{grid-column:2}.ses .acts{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,200px)) 48px}}
+@media(min-width:760px){.ses{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ses .topic,.ses .note,.ses .links,.ses .del{grid-column:1/-1}.ses .by{grid-column:1}.ses .ticks{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.progress span,.toast{transition:none}}
 </style>
 </head>
@@ -120,7 +122,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
   <div class="wrap">
     <div class="brandline"><a class="homelink" href="../">← Checklists</a><span>Wolfi's · DXQ Workshop</span><button class="topreset" id="reset" type="button">↺ Reset</button></div>
     <h1>Workshop Training</h1>
-    <div class="sub">Daily training calendar · topics, trainers, videos and links</div>
+    <div class="sub">One training a day · tick when done and when the video is added</div>
     <div class="monthnav">
       <button type="button" id="prev" aria-label="Previous month">‹</button>
       <select id="mSel" aria-label="Month"></select>
@@ -139,13 +141,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
       <div class="stat vid"><div class="v" id="sVid">0</div><div class="k">Videos added</div></div>
     </div>
     <div class="progress"><span id="bar"></span></div>
-    <label class="filter"><input type="checkbox" id="onlyPlanned"> Show only days with training</label>
-    <div class="legend"><span><i style="background:#fff"></i>Weekday</span><span><i style="background:var(--wk)"></i>Saturday &amp; Sunday</span><span><i style="background:var(--ok)"></i>Completed</span><span><i style="background:var(--vid)"></i>Video added</span></div>
   </section>
 
   <div class="days" id="days"></div>
 
-  <p class="foot">Saved on this phone automatically. Use Export to Excel to keep a copy or move it to another phone.</p>
+  <p class="foot">Progress is saved in this browser on this phone. Export to Excel to keep a backup.</p>
   <div class="share">
     <button class="sbtn photo" id="shPhoto" type="button">📷 Send to WhatsApp as photo</button>
     <a class="sbtn text" id="shText" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">💬 Send to WhatsApp as text</a>
@@ -242,27 +242,19 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
   function sesHTML(k, s){
     return `<div class="ses" data-k="${k}" data-id="${s.id}">
       <input class="topic" data-f="topic" list="topicList" placeholder="Training topic" aria-label="Training topic" autocomplete="off">
-      <div class="row2">
-        <input data-f="by" list="staffList" placeholder="Conducted by" aria-label="Conducted by" autocomplete="off">
-        <input data-f="time" type="time" aria-label="Time">
-      </div>
+      <input class="by" data-f="by" list="staffList" placeholder="Conducted by" aria-label="Conducted by" autocomplete="off">
       <div class="ticks">
         <label class="tk done"><input type="checkbox" data-f="done"><span class="bx">✓</span>Completed</label>
         <label class="tk video"><input type="checkbox" data-f="video"><span class="bx">✓</span>🎬 Video added</label>
       </div>
-      <textarea class="note" data-f="note" rows="2" placeholder="Comments · paste video or document links here"></textarea>
+      <textarea class="note" data-f="note" rows="1" placeholder="Comment or video link (optional)"></textarea>
       <div class="links"></div>
-      <div class="acts">
-        <button type="button" data-a="remind">🔔 Reminder</button>
-        <button type="button" data-a="share">💬 Share</button>
-        <button type="button" class="del" data-a="del" aria-label="Delete this topic">🗑</button>
-      </div>
+      <button type="button" class="del" data-a="del">Remove topic</button>
     </div>`;
   }
   function fillSes(el, s){
     el.querySelector('[data-f="topic"]').value = s.topic;
     el.querySelector('[data-f="by"]').value = s.by;
-    el.querySelector('[data-f="time"]').value = s.time || DEFAULT_TIME;
     el.querySelector('[data-f="done"]').checked = !!s.done;
     el.querySelector('[data-f="video"]').checked = !!s.video;
     el.querySelector('[data-f="note"]').value = s.note || "";
@@ -275,7 +267,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
   }
   function render(){
     $("mSel").value = M; $("ySel").value = Y;
-    const only = $("onlyPlanned").checked, box = $("days");
+    const only = false, box = $("days");
     let html = "";
     for(let d = 1; d <= daysIn(); d++){
       const k = dKey(d), w = dowOf(d), list = sesOf(k);
@@ -284,16 +276,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
         <div class="dhead">
           <div class="dnum"><b>${d}</b><span>${WD[w].toUpperCase()}</span></div>
           <div class="dmeta">${WDL[w]} ${d} ${MONTHS[M]}${isWknd(w) ? '<span class="pill wk">Weekend</span>' : ""}${k === todayKey ? '<span class="pill td">Today</span>' : ""}
-            ${list.length ? "" : '<small>No training yet</small>'}</div>
-          <button type="button" class="addtopic" data-a="add">+ Topic</button>
+          </div>
+          <button type="button" class="addtopic" data-a="add">${list.length ? "+ Another topic" : "+ Add topic"}</button>
         </div>
         ${list.map(s => sesHTML(k, s)).join("")}
       </section>`;
     }
     box.innerHTML = html;
     box.querySelectorAll(".ses").forEach(el => { const s = sesOf(el.dataset.k).find(x => x.id === el.dataset.id); if(s) fillSes(el, s); });
-    if(only && ![...box.children].some(c => !c.classList.contains("hidden")))
-      box.insertAdjacentHTML("beforeend", `<p class="empty-note" style="text-align:center">No trainings in ${MONTHS[M]} ${Y} yet. Untick the filter to add one.</p>`);
     stats(); topicsList(); refreshText();
   }
   function monthSessions(){
@@ -343,38 +333,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
       S.days[r.k] = sesOf(r.k).filter(x => x.id !== r.s.id); if(!S.days[r.k].length) delete S.days[r.k];
       save(); const y = scrollY; render(); scrollTo(0, y); toast("Topic deleted"); return;
     }
-    if(a === "share"){ window.open("https://wa.me/?text=" + encodeURIComponent(oneText(r.k, r.s)), "_blank", "noopener"); return; }
-    if(a === "remind"){ remind(r.k, r.s); return; }
   });
 
-  /* ---------- reminder: calendar file (phone calendar alerts 30 min before) ---------- */
-  function remind(k, s){
-    if(!planned(s)){ toast("Add a topic first"); return; }
-    const t = (s.time || DEFAULT_TIME).replace(":", ""), dt = k.replace(/-/g, "");
-    const [h, m] = (s.time || DEFAULT_TIME).split(":").map(Number), end = new Date(2000, 0, 1, h, m + 45);
-    const icsEsc = v => String(v).replace(/[\\;,]/g, c => "\\" + c).replace(/\n/g, "\\n");
-    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wolfis//Workshop Training//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT",
-      `UID:${s.id}@wolfis-training`, `DTSTAMP:${stamp}`, `DTSTART:${dt}T${t}00`, `DTEND:${dt}T${pad(end.getHours())}${pad(end.getMinutes())}00`,
-      `SUMMARY:${icsEsc("Training: " + (s.topic || "Workshop training"))}`,
-      `DESCRIPTION:${icsEsc((s.by ? "Conducted by " + s.by + "\n" : "") + (s.note || ""))}`, "LOCATION:Wolfi's DXQ Workshop",
-      "BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY",`DESCRIPTION:${icsEsc("Training in 30 min: " + (s.topic || ""))}`,"END:VALARM",
-      "END:VEVENT","END:VCALENDAR"].join("\r\n");
-    const file = new File([ics], `Training-${k}.ics`, {type: "text/calendar"});
-    try{ if(navigator.canShare && navigator.canShare({files:[file]}) && /iP(hone|ad|od)/.test(navigator.userAgent)){ navigator.share({files:[file]}).catch(() => {}); return; } }catch(e){}
-    download(file);
-    toast("Open the file to add it to your calendar (alert 30 min before)");
-  }
 
   /* ---------- text ---------- */
   const niceDate = k => { const d = new Date(+k.slice(0,4), +k.slice(5,7) - 1, +k.slice(8)); return `${WDL[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
-  function oneText(k, s){
-    let t = `📚 *WOLFI'S WORKSHOP TRAINING*\n📅 ${niceDate(k)} · 🕒 ${s.time || DEFAULT_TIME}\n🎓 *${s.topic || "Topic to be confirmed"}*\n`;
-    if(s.by) t += `👤 Conducted by: ${s.by}\n`;
-    t += `${s.done ? "✅ Completed" : "⏳ Not completed yet"} · ${s.video ? "🎬 Video added" : "🎬 No video yet"}\n`;
-    if(s.note && s.note.trim()) t += `💬 ${s.note.trim()}\n`;
-    return t.trim();
-  }
   function monthText(){
     const all = monthSessions(), done = all.filter(x => x[2].done).length, vid = all.filter(x => x[2].video).length;
     let t = `📚 *WOLFI'S WORKSHOP TRAINING – ${MONTHS[M].toUpperCase()} ${Y}*\n🎓 ${all.length} training${all.length === 1 ? "" : "s"} · ✅ ${done} completed · 🎬 ${vid} videos\n\n`;
@@ -453,21 +416,21 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
 
   /* ---------- Excel ---------- */
   $("shXls").onclick = () => {
-    const head = ["Date","Day","Training topic","Conducted by","Time","Completed","Video added","Comments / links"];
+    const head = ["Date","Day","Training topic","Conducted by","Completed","Video added","Comments / links"];
     const monthRows = [];
     for(let d = 1; d <= daysIn(); d++){
       const k = dKey(d), w = WDL[dowOf(d)], list = sesOf(k).filter(planned);
-      if(!list.length) monthRows.push([k, w, "", "", "", "", "", ""]);
-      list.forEach(s => monthRows.push([k, w, s.topic, s.by, s.time || "", s.done ? "Yes" : "No", s.video ? "Yes" : "No", s.note || ""]));
+      if(!list.length) monthRows.push([k, w, "", "", "", "", ""]);
+      list.forEach(s => monthRows.push([k, w, s.topic, s.by, s.done ? "Yes" : "No", s.video ? "Yes" : "No", s.note || ""]));
     }
     const allRows = Object.keys(S.days).sort().flatMap(k => S.days[k].filter(planned).map(s => {
       const d = new Date(+k.slice(0,4), +k.slice(5,7) - 1, +k.slice(8));
-      return [k, WDL[d.getDay()], s.topic, s.by, s.time || "", s.done ? "Yes" : "No", s.video ? "Yes" : "No", s.note || ""];
+      return [k, WDL[d.getDay()], s.topic, s.by, s.done ? "Yes" : "No", s.video ? "Yes" : "No", s.note || ""];
     }));
     const name = `Wolfis-Workshop-Training-${ymKey()}`;
     if(window.XLSX){
       const wb = XLSX.utils.book_new();
-      const mk = rows => { const ws = XLSX.utils.aoa_to_sheet([head, ...rows]); ws["!cols"] = [{wch:11},{wch:11},{wch:44},{wch:16},{wch:7},{wch:11},{wch:12},{wch:50}]; ws["!autofilter"] = {ref: `A1:H${rows.length + 1}`}; return ws; };
+      const mk = rows => { const ws = XLSX.utils.aoa_to_sheet([head, ...rows]); ws["!cols"] = [{wch:11},{wch:11},{wch:44},{wch:16},{wch:11},{wch:12},{wch:50}]; ws["!autofilter"] = {ref: `A1:G${rows.length + 1}`}; return ws; };
       XLSX.utils.book_append_sheet(wb, mk(monthRows), `${MONTHS[M].slice(0,3)} ${Y}`);
       XLSX.utils.book_append_sheet(wb, mk(allRows), "All trainings");
       XLSX.writeFile(wb, name + ".xlsx");
@@ -491,8 +454,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
   $("mSel").onchange = () => go(Y, +$("mSel").value);
   $("ySel").onchange = () => go(+$("ySel").value, M);
   $("todayBtn").onclick = () => go(now.getFullYear(), now.getMonth(), true);
-  $("onlyPlanned").onchange = () => { try{ localStorage.setItem(KEY + "-only", $("onlyPlanned").checked ? "1" : ""); }catch(e){} render(); };
-  try{ $("onlyPlanned").checked = localStorage.getItem(KEY + "-only") === "1"; }catch(e){}
 
   /* Reset: clears the Completed and Video ticks for the month on screen (topics and comments stay) */
   $("reset").onclick = () => {
