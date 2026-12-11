@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Math Quest</title>
-<meta name="claude:search" content="A math practice game with five topic boxes: addition, subtraction, multiplication, division and segmentation (splitting numbers into parts). Each box opens to Easy, Medium, Hard and Insane levels with ten questions, an on-screen number pad, streaks and stars, plus a character box where points from correct answers unlock characters such as the legendary Doctor Smart and Amber the mosquito, Jared, a curly-haired new kid, and DivisNet, a cool green decagon. Players can sign up with a name and 4-digit PIN and climb a leaderboard of the most correct answers. Bright arcade-style tiles on a deep blue night-sky ground, like a kids' quiz game.">
+<meta name="claude:search" content="A math practice game with five topic boxes: addition, subtraction, multiplication, division and segmentation (splitting numbers into parts). Each box opens to Easy, Medium, Hard and Insane levels with ten questions, an on-screen number pad, streaks and stars, plus a character box where points from correct answers unlock characters such as the legendary Doctor Smart and Amber the mosquito, Jared, a curly-haired new kid, and DivisNet, a cool green decagon. Players must sign up or log in with a name and 4-digit PIN and climb a leaderboard of the most correct answers. Bright arcade-style tiles on a deep blue night-sky ground, like a kids' quiz game.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -274,6 +274,7 @@ const save=()=>{if(!ACC)st('mq-best',best)};
 const starsFor=s=>s>=9?3:s>=7?2:s>=5?1:0;
 
 function home(){
+ if(!ACC)return acct();
  $('grid').innerHTML=Object.entries(T).map(([k,t])=>`
  <div class="tile" style="--c:${t.c}" id="t-${k}">
   <button class="head" data-act="toggle" data-t="${k}" aria-expanded="false">
@@ -284,7 +285,8 @@ function home(){
  const tot=Object.values(best).reduce((s,v)=>s+starsFor(v),0);
  $('total').textContent=`★ ${tot} / 60`;
  $('pts').textContent=ptsLabel();
- $('who').textContent=ACC?ACC.name:'Sign up / Log in';
+ for(const id of['who','pts','total'])$(id).style.display='';
+ $('who').textContent=ACC.name;
  $('lbhint').textContent=ACC?`You have ${f(P.earned||0)} correct answers on the board`:'Sign up to get your name on the board';
  $('chestav').innerHTML=av(P.eq);
  const nx=C.find(c=>!P.owned.includes(c.id));
@@ -363,13 +365,15 @@ let AM='up';
 const ERR={name_taken:'That name is already taken. Try another one.',bad_name:'Your name needs 2 to 16 characters.',bad_pin:'Your PIN must be exactly 4 numbers.',no_user:'No player with that name. Check the spelling, or sign up.',wrong_pin:'Wrong PIN. Try again.',locked:'Too many wrong tries. Wait 5 minutes and try again.'};
 function acct(){
  const c=$('acard');
+ $('acct').querySelector('.back').style.display=ACC?'':'none';
+ for(const id of['who','pts','total'])$(id).style.display=ACC?'':'none';
  if(ACC){c.innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">${av(P.eq).replace('<svg','<svg style="width:72px;height:72px;flex:none"')}<div><div class="qn">Signed in as</div><div style="font-size:28px;font-weight:700;line-height:1.1" id="aname"></div></div></div>
   <p>Correct answers on the leaderboard: <b>${f(P.earned||0)}</b><br>Points to spend: <b>${f(P.pts)}</b></p>
   <p class="note">Your points and characters are saved to your account, so you can log in on any device with your name and PIN.</p>
   <div class="row"><button class="main" data-act="board">See leaderboard</button><button data-act="logout">Log out</button></div>`;
   $('aname').textContent=ACC.name;show('acct');return}
  const up=AM==='up';
- c.innerHTML=`<div class="tabs"><button class="${up?'on':''}" data-act="mode" data-m="up">Sign up</button><button class="${up?'':'on'}" data-act="mode" data-m="in">Log in</button></div>
+ c.innerHTML=`<h2 style="margin:0 0 4px;font-size:28px;line-height:1.15">Welcome to Math Quest!</h2><p class="note" style="margin:0 0 16px">${up?'New here? Make an account to start playing. Your points and characters will be saved.':'Welcome back! Log in with your name and PIN.'}</p><div class="tabs"><button class="${up?'on':''}" data-act="mode" data-m="up">Sign up</button><button class="${up?'':'on'}" data-act="mode" data-m="in">Log in</button></div>
  <form id="af" novalidate>
   <label class="fld">Your name<input id="fn" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g. MathWizard"></label>
   ${up?'<p class="note">This shows on the leaderboard. Use a nickname, not your full name.</p>':''}
